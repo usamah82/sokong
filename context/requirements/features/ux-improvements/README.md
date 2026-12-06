@@ -1,8 +1,8 @@
 # Feature: ux-improvements
 
-Status: interviewing
+Status: spec-draft
 
-Usamah named this feature on 2026-12-06, after a Screenrove pass over the enrolment and verification-visit pictures. The same day he accepted the after pictures and said "Yes everything looks good. Let's proceed." The statement is in [intent.md](intent.md). He has not set this status to `intent-confirmed`.
+Usamah named this feature on 2026-12-06, after a Screenrove pass over the enrolment and verification-visit pictures. The same day he accepted the after pictures and said "Yes everything looks good. Let's proceed." The statement is in [intent.md](intent.md). On 2026-12-06 he set this status to `intent-confirmed` and asked for the spec. The draft is [spec.md](spec.md). He has not approved it.
 
 The catalog row is F39. It revises the screens of F04–F07. It does not add a new program behavior.
 
@@ -12,7 +12,7 @@ The catalog row is F39. It revises the screens of F04–F07. It does not add a n
 - Spec: [spec.md](spec.md)
 - Plan: [plan.md](plan.md)
 - Tasks: [tasks.md](tasks.md)
-- Pull requests:
+- Pull requests: [#74](https://github.com/usamah82/sokong/pull/74)
 
 ## Status
 
