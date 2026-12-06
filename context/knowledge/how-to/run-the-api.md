@@ -1,6 +1,6 @@
 # Run the API
 
-Requirements: Ruby 3.4.11, Bundler, and SQLite headers. `backend/.ruby-version` pins the version. Ruby 3.2 is past end of life, and the security scan fails the build on it.
+Requirements: Ruby 3.4.13, Bundler, and SQLite headers. `backend/.ruby-version` pins the version. Ruby 3.4.11 has a critical remote code execution flaw, CVE-2026-132825, and the security scan fails the build on it. Ruby 3.2 is past end of life.
 
 ```bash
 cd backend

@@ -23,7 +23,7 @@ Skills are pinned at the commit in `.cursor/agent-skills.sha`. License of that p
 
 ## Run the API
 
-Ruby 3.4.11.
+Ruby 3.4.13.
 
 ```bash
 cd backend

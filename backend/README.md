@@ -2,7 +2,7 @@
 
 Rails 8.1 API. This is the first runtime in the repo. Web and mobile clients are not in this repository yet. The HTTP contract of this app is what those clients will share.
 
-Ruby 3.4.11. Local and test databases are SQLite files under `storage/`, which git ignores.
+Ruby 3.4.13. Local and test databases are SQLite files under `storage/`, which git ignores.
 
 ## Run
 
