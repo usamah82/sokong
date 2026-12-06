@@ -1,8 +1,8 @@
 # Spec
 
-Status: spec-draft
+Status: spec-approved
 
-Usamah set this feature to `intent-confirmed` on 2026-12-06 and asked for this spec the same day. [intent.md](intent.md) stays the confirmed intent. This file says what "done" means.
+Usamah set this feature to `intent-confirmed` on 2026-12-06 and asked for this spec the same day. On 2026-12-07 he set the feature to `spec-approved`. [intent.md](intent.md) stays the confirmed intent. This file says what "done" means.
 
 Catalog row F39. It revises the screens of the done enrolment (F04 and F05) and the done verification visit (F06 and F07). It also writes the style guide those pictures already use.
 

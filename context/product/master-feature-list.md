@@ -10,7 +10,7 @@ F24 is deferred. The share counts every family in the locality, and Sokong only 
 
 On 2026-11-16 Usamah kept the verification interview on the ideal first visit. That interview is F06 and F07, in `requirements/features/verification-visit/`. He set it to `intent-confirmed` on 2026-11-17. Usamah approved the spec on 2026-11-17. On 2026-11-18 he asked for a revision: a pre-visit section, document numbers on each person, and the first two Mara boxes in a post-visit section. The same day he approved that revision and the plan. On 2026-11-19 he set it to `done`. It is on `main`. Dependable generation and accumulated wealth stay F08. Duplicate enrolments and their reconciliation are F38, and F38 waits for its own interview.
 
-On 2026-12-06 Usamah named UX improvements, F39, in `requirements/features/ux-improvements/`. It revises the screens of the done enrolment and verification visit, and writes the style guide from those pictures. He accepted the after pictures the same day, then set it to `intent-confirmed`. The spec is drafted and not approved.
+On 2026-12-06 Usamah named UX improvements, F39, in `requirements/features/ux-improvements/`. It revises the screens of the done enrolment and verification visit, and writes the style guide from those pictures. He accepted the after pictures the same day, then set it to `intent-confirmed`. On 2026-12-07 he set the spec to `spec-approved`. The plan is drafted and not approved.
 
 ## A. Place and people
 
