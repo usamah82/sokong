@@ -10,6 +10,8 @@ F24 is deferred. The share counts every family in the locality, and Sokong only 
 
 On 2026-11-16 Usamah kept the verification interview on the ideal first visit. That interview is F06 and F07, in `requirements/features/verification-visit/`. He set it to `intent-confirmed` on 2026-11-17. Usamah approved the spec on 2026-11-17. On 2026-11-18 he asked for a revision: a pre-visit section, document numbers on each person, and the first two Mara boxes in a post-visit section. The same day he approved that revision and the plan. On 2026-11-19 he set it to `done`. It is on `main`. Dependable generation and accumulated wealth stay F08. Duplicate enrolments and their reconciliation are F38, and F38 waits for its own interview.
 
+On 2026-12-06 Usamah named UX improvements, F39, in `requirements/features/ux-improvements/`. It revises the screens of the done enrolment and verification visit, and writes the style guide from those pictures. He accepted the after pictures the same day. Status is interviewing until he sets `intent-confirmed`.
+
 ## A. Place and people
 
 | ID | Feature | What someone can do | Source | Blocked by |
@@ -27,6 +29,7 @@ On 2026-11-16 Usamah kept the verification interview on the ideal first visit. T
 | F06 | Verification visit | A worker schedules a face-to-face visit, aims for within a week, records the basket taken, the consent, and the identity check, and writes the story the form could not hold. Facts the worker has seen and verified outrank the enrolment. | Deck | — |
 | F07 | Qualification | Mark the family qualified or disqualified after the verification visit. A qualified family can move into Empowerment. A disqualified family stays on record and is not promoted. | Deck | — |
 | F38 | Duplicate enrolments | Flag a later enrolment that looks like an earlier one and link the two. The likeness is a loose fingerprint of the enrolment details. If the earlier enrolment is qualified, mark the later one duplicated and leave the worker nothing to do. If the earlier one is disqualified, the worker still verifies the later enrolment and can qualify or disqualify it. | Usamah, 2026-11-16 | F07 |
+| F39 | UX improvements | Update the shipped enrolment and verification-visit screens to the accepted after pictures, and write the style guide from those pictures. The style guide keeps the paper, the ink, and the one green. A change that needs a horizontal stepper, a new palette, purple, a gradient, a shadow, a hero, or a card grid is rebuilt so it does not. | Usamah, 2026-12-06 | F04–F07 |
 
 ## C. The Mara record
 
@@ -111,4 +114,5 @@ F24 Nation measure is deferred. It counts families Sokong does not track, and it
 F36 Local custody waits until a human asks for that PRD
 F37 Contesting a checkbox waits until a human asks for that PRD
 F38 Duplicate enrolments waits for its own interview. It needs the qualified and disqualified marks from F07
+F39 UX improvements revises the screens of the done enrolment and verification visit. The statement is written. It waits until Usamah sets intent-confirmed.
 ```
