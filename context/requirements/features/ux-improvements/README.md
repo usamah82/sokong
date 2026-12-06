@@ -2,7 +2,7 @@
 
 Status: spec-draft
 
-Usamah named this feature on 2026-12-06, after a Screenrove pass over the enrolment and verification-visit pictures. The same day he accepted the after pictures and said "Yes everything looks good. Let's proceed." The statement is in [intent.md](intent.md). On 2026-12-06 he set this status to `intent-confirmed` and asked for the spec. The draft is [spec.md](spec.md). He has not approved it.
+Usamah named this feature on 2026-12-06, after a Screenrove pass over the enrolment and verification-visit pictures. The same day he accepted the after pictures and said "Yes everything looks good. Let's proceed." The statement is in [intent.md](intent.md). On 2026-12-06 he set this status to `intent-confirmed` and asked for the spec. The draft is [spec.md](spec.md). The review pictures are in [design.md](design.md). He has not approved the spec.
 
 The catalog row is F39. It revises the screens of F04–F07. It does not add a new program behavior.
 
@@ -10,6 +10,7 @@ The catalog row is F39. It revises the screens of F04–F07. It does not add a n
 
 - Intent: [intent.md](intent.md)
 - Spec: [spec.md](spec.md)
+- Design: [design.md](design.md)
 - Plan: [plan.md](plan.md)
 - Tasks: [tasks.md](tasks.md)
 - Pull requests: [#74](https://github.com/usamah82/sokong/pull/74)

@@ -97,7 +97,7 @@ Vitest proves the screen structure:
 - After a 201 from sign-up, the screen keeps "Check your email to confirm this address. Then sign in." and offers Sign in to `/sign-in`.
 - A person with a name is the row, with Edit and Remove. Done closes the fields. Edit opens them. A person with no name stays open, and Done does not close them. Next still requires a name on every added person.
 - Notes shows the four lines, and they follow the place, the head, the named other people, and the help selected on that stage.
-- A saved visit shows "24 November 2026 at 09:00" for `2026-11-24T01:00:00Z` when the viewer is on UTC. The pre-visit fields are not shown again above the stage list.
+- A saved visit shows "24 November 2026 at 01:00" for `2026-11-24T01:00:00Z` when the viewer is on UTC, and "24 November 2026 at 09:00" when the viewer is at UTC+8. The pre-visit fields are not shown again above the stage list.
 - Water, electricity, safe, and behind-on-payments use Yes and No on one row. The chosen button is the green one. No on safe still opens "What feels unsafe?"
 - One interview stage's fields are present. The stage words stay Current, Saved, and Not saved.
 - Who is here lists people as rows. One row is open. There is no person tab.

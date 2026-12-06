@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sokong UX improvements</title>
+  <style>
+    :root {
+      --paper: #f3f0e8;
+      --sheet: #fffcf7;
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --line: #d4cec3;
+      --accent: #1e3a2f;
+      --accent-ink: #fffcf7;
+      --error: #8c1d1d;
+      --space: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      background: #ff00ff;
+    }
+
+    body {
+      color: var(--ink);
+      font: 16px/1.45 ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .phone {
+      width: 390px;
+      margin: 0;
+      padding: var(--space);
+      background: var(--sheet);
+      overflow-wrap: anywhere;
+    }
+
+    .help { margin: 0 0 16px; padding-left: 1.2em; }
+
+    .mark {
+      margin: 0;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .steps {
+      margin: 16px 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .steps .state {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    h1 {
+      margin: 4px 0 20px;
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 650;
+    }
+
+    h2 {
+      margin: 20px 0 8px;
+      font-size: 16px;
+      line-height: 1.3;
+      font-weight: 650;
+    }
+
+    fieldset {
+      margin: 0 0 16px;
+      padding: 0;
+      border: 0;
+    }
+
+    legend, .label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .choice, .check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 0 0 10px;
+    }
+
+    .choice input, .check input { margin-top: 3px; }
+
+    .consent {
+      margin: 0 0 16px;
+      padding: 12px;
+      background: var(--paper);
+      font-size: 15px;
+    }
+
+    label.field { display: block; margin: 0 0 16px; }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 8px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+    }
+
+    textarea { min-height: 4.8em; resize: vertical; }
+
+    input:focus, textarea:focus, select:focus, button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .error {
+      margin: 8px 0 0;
+      color: var(--error);
+      font-size: 14px;
+    }
+
+    input[aria-invalid="true"] { border-color: var(--error); }
+
+    .hint, .summary-line {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .summary-line { margin: 0 0 4px; color: var(--ink); font-size: 16px; }
+
+    .review { margin: 0 0 16px; }
+
+    .actions, .yesno, .row-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    button, a.primary, a.secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      font: inherit;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    .primary {
+      flex: 1;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .secondary {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    button.block, a.block {
+      display: flex;
+      width: 100%;
+      margin: 0 0 16px;
+    }
+
+    .yesno button { flex: 1; }
+
+    .person, .row {
+      margin: 0 0 16px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .row p { flex: 1 1 10em; margin: 0; }
+
+    .row button { flex: 0 0 auto; }
+
+    .confirm h1 { margin-bottom: 12px; }
+
+    .confirm p { margin: 0 0 12px; }
+
+    .email {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stages {
+      margin: 0 0 16px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .stages li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 0 0 8px;
+    }
+
+    .stages button {
+      flex: 1 1 12em;
+      justify-content: flex-start;
+      text-align: left;
+    }
+
+    .stage-status { color: var(--muted); font-size: 14px; }
+
+    .cases {
+      margin: 0 0 16px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .cases a {
+      display: block;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      color: inherit;
+      text-decoration: none;
+      font-weight: 400;
+      min-height: 44px;
+    }
+
+    .cases .place, .cases .name, .cases .case-line { display: block; }
+
+    .cases .case-line { color: var(--muted); font-size: 14px; }
+
+    time { display: block; margin: 0 0 16px; }
+  </style>
+</head>
+<body>
+  <main class="phone" id="app"></main>
+  <script>
+    const steps = ["Who", "Family", "People", "Notes"];
+
+    function stepList(open) {
+      const index = steps.indexOf(open);
+      return `<ol class="steps">${steps.map((name, item) => {
+        let state = "";
+        if (item === index) state = "Current";
+        if (item > index) state = "Not yet";
+        const mark = state ? `<span class="state">${state}</span>` : "";
+        return `<li><span>${name}</span>${mark}</li>`;
+      }).join("")}</ol>`;
+    }
+
+    function shell(title, body) {
+      return `<p class="mark">Sokong</p>${title ? stepList(title) : ""}${body}`;
+    }
+
+    function actions(back, next, nextId) {
+      const backButton = back ? `<button class="secondary" type="button">Back</button>` : "";
+      return `<div class="actions">${backButton}<button id="${nextId}" class="primary" type="button">${next}</button></div>`;
+    }
+
+    function phoneField(id, label, value, hint, error) {
+      const invalid = error ? ` aria-invalid="true"` : "";
+      const under = error
+        ? `<p class="error" role="alert">Enter a phone number, for example +60 12-345 6789.</p>`
+        : (value ? "" : `<p class="hint">For example +60 12-345 6789.</p>`);
+      return `<label class="field">${label}<input id="${id}" type="tel" value="${value}"${invalid}>${under}</label>`;
+    }
+
+    function yesNo(id, label, chosen) {
+      const yesClass = chosen === "yes" ? "primary" : "secondary";
+      const noClass = chosen === "no" ? "primary" : "secondary";
+      return `<fieldset><legend>${label}</legend><div class="yesno"><button id="${id}-yes" class="${yesClass}" type="button">Yes</button><button id="${id}-no" class="${noClass}" type="button">No</button></div></fieldset>`;
+    }
+
+    function who(error) {
+      const phone = error ? "Mary at the shop" : "";
+      return shell("Who", `
+        <h1>Who is enrolling</h1>
+        <fieldset>
+          <legend>Enrolment</legend>
+          <label class="choice"><input type="radio" name="mode" checked><span>This is my family</span></label>
+          <label class="choice"><input type="radio" name="mode"><span>I am enrolling this family for them</span></label>
+        </fieldset>
+        <p class="consent">Submission means the family consents. That consent is confirmed at the verification visit.</p>
+        ${phoneField("phone", "Your phone", phone, true, error)}
+        <label class="field">Email, optional<input id="email" type="email" value=""></label>
+        ${actions(false, "Next", "next")}
+      `);
+    }
+
+    function family(emptyPhone) {
+      const phone = emptyPhone ? "" : "+60 12-345 6789";
+      return shell("Family", `
+        <h1>The family</h1>
+        <label class="field">Place<input id="place" type="text" value="Block 4"></label>
+        <p>This place was suggested from your current location.</p>
+        <p>You can name a different place if you are not with the family.</p>
+        <button class="secondary block" type="button">Use my current location</button>
+        ${phoneField("family-phone", "Family phone, optional", phone, true, false)}
+        <h2 class="label">Head of the family</h2>
+        <label class="field">Name<input id="head-name" type="text" value="Aminah"></label>
+        <label class="field">Age<input id="age" type="text" inputmode="numeric" value="34"></label>
+        <fieldset>
+          <legend>Gender</legend>
+          <label class="choice"><input type="radio" name="gender"><span>Male</span></label>
+          <label class="choice"><input type="radio" name="gender" checked><span>Female</span></label>
+          <label class="choice"><input type="radio" name="gender"><span>Unspecified</span></label>
+        </fieldset>
+        <label class="field">Description<textarea id="description" rows="3">Runs a food stall at night. Two younger children are often at home.</textarea></label>
+        <label class="check"><input type="checkbox"><span>In education</span></label>
+        <label class="check"><input type="checkbox" checked><span>Working</span></label>
+        <label class="field">Job<input id="job" type="text" value="Food stall"></label>
+        <label class="field">Rough monthly amount<input id="amount" type="text" inputmode="numeric" value="800"></label>
+        ${actions(true, "Next", "next")}
+      `);
+    }
+
+    function peopleEmpty() {
+      return shell("People", `
+        <h1>Other people in the family</h1>
+        <p class="hint">You can add other people, or continue if the head is the only person.</p>
+        <button id="add-person" class="secondary block" type="button">Add a person</button>
+        ${actions(true, "Next", "next")}
+      `);
+    }
+
+    function personFields(done) {
+      return `
+        <label class="field">Name<input id="member-0-name" type="text" value=""></label>
+        <label class="field">Age<input id="member-0-age" type="text" inputmode="numeric" value=""></label>
+        <fieldset>
+          <legend>Gender</legend>
+          <label class="choice"><input type="radio" name="member-gender"><span>Male</span></label>
+          <label class="choice"><input type="radio" name="member-gender"><span>Female</span></label>
+          <label class="choice"><input type="radio" name="member-gender" checked><span>Unspecified</span></label>
+        </fieldset>
+        <label class="field">Description<textarea id="member-0-description" rows="3"></textarea></label>
+        <label class="check"><input type="checkbox"><span>In education</span></label>
+        <label class="check"><input type="checkbox"><span>Working</span></label>
+        <button class="secondary block" type="button">${done}</button>
+        <button class="secondary block" type="button">Remove</button>
+      `;
+    }
+
+    function peopleOpen() {
+      return shell("People", `
+        <h1>Other people in the family</h1>
+        <section class="person">${personFields("Done")}</section>
+        <button id="add-person" class="secondary block" type="button">Add a person</button>
+        ${actions(true, "Next", "next")}
+      `);
+    }
+
+    function peopleRow() {
+      return shell("People", `
+        <h1>Other people in the family</h1>
+        <div class="row">
+          <p>Sarah, 15, in education</p>
+          <button type="button" class="secondary">Edit</button>
+          <button type="button" class="secondary">Remove</button>
+        </div>
+        <button id="add-person" class="secondary block" type="button">Add a person</button>
+        ${actions(true, "Next", "next")}
+      `);
+    }
+
+    function notes() {
+      return shell("Notes", `
+        <h1>Notes for the community worker</h1>
+        <div class="review">
+          <p class="summary-line">Place: Block 4</p>
+          <p class="summary-line">Head: Aminah</p>
+          <p class="summary-line">Other people: 1</p>
+          <p class="summary-line">Food, School supplies</p>
+        </div>
+        <label class="field">How to find them<textarea id="how-to-find" rows="3">Blue door beside the food stall. Ask for Aminah.</textarea></label>
+        <fieldset>
+          <legend>Help</legend>
+          <label class="check"><input type="checkbox" checked><span>Food</span></label>
+          <label class="check"><input type="checkbox"><span>Clothing</span></label>
+          <label class="check"><input type="checkbox" checked><span>School supplies</span></label>
+          <label class="check"><input type="checkbox"><span>Help applying to a body (for example social security, welfare, or a tithe body)</span></label>
+        </fieldset>
+        <label class="field">A help that is not in the list<textarea id="other-help" rows="3"></textarea></label>
+        ${actions(true, "Submit", "submit")}
+      `);
+    }
+
+    function confirmation(email) {
+      const extra = email
+        ? `<p>Sign up with this email to see who has looked and whether a visit is set.</p><p class="email">${email}</p><a class="primary block" href="/sign-up">Sign up</a>`
+        : "";
+      return `<p class="mark">Sokong</p><div class="confirm"><h1>This case is in. No visit is set.</h1>${extra}</div>`;
+    }
+
+    function checkEmail() {
+      return `<p class="mark">Sokong</p><div class="confirm"><h1>Check your email to confirm this address. Then sign in.</h1><p class="email">mary@school.example</p><a class="primary block" href="/sign-in">Sign in</a></div>`;
+    }
+
+    function stageButton(name, words) {
+      return `<li><button type="button">${name}</button><span class="stage-status">${words}</span></li>`;
+    }
+
+    function visit() {
+      return `
+        <p class="mark">Sokong</p>
+        <h1>Block 4</h1>
+        <p><span class="label">Place</span> Block 4</p>
+        <p><span class="label">How to find them</span> Blue door beside the food stall. Ask for Aminah.</p>
+        <p><span class="label">Family phone, optional</span> +60 12-345 6789</p>
+        <p><span class="label">Enroler phone</span> +60 12-345 6789</p>
+        <h2 class="label">The family</h2>
+        <article class="person"><p>Aminah</p><p>Female, 34</p></article>
+        <article class="person"><p>Sarah</p><p>Female, 15</p><p>In education Yes</p></article>
+        <h2 class="label">Help</h2>
+        <ul class="help"><li>Food</li><li>School supplies</li></ul>
+        <section>
+          <h2>Pre-visit</h2>
+          <p>Aim for a visit within a week of the enrolment.</p>
+          <p class="label">Visit time</p>
+          <time datetime="2026-11-24T01:00:00Z">24 November 2026 at 09:00</time>
+          <label class="check"><input id="bringing-basket" type="checkbox" checked><span>Bringing a basket</span></label>
+          <fieldset>
+            <legend class="label">Assigned workers</legend>
+            <label class="field">Name<input id="assigned-worker-0" type="text" value="Aman"></label>
+            <button id="add-worker" class="secondary" type="button">Add a worker</button>
+          </fieldset>
+          <div class="actions"><button id="save-visit" class="primary" type="button">Change visit</button></div>
+        </section>
+        <section id="interview">
+          <h2>Verification Interview</h2>
+          <ol class="stages">
+            ${stageButton("Who is here", "Current Not saved")}
+            ${stageButton("How the family formed", "Not saved")}
+            ${stageButton("A day in their life", "Not saved")}
+            ${stageButton("How they are together", "Not saved")}
+            ${stageButton("The house and the meals", "Not saved")}
+            ${stageButton("What they need", "Not saved")}
+          </ol>
+          <div class="person">
+            <p>Head</p>
+            <label class="field">Full name<input id="person-name" type="text" value="Aminah"></label>
+            <label class="field">Birth date<input id="person-birth" type="date" value="1992-04-03"></label>
+            <label class="field">Gender<select id="person-gender"><option>Female</option><option>Male</option><option>Unspecified</option></select></label>
+            <label class="field">Phone<input id="person-phone" type="tel" value="+60 12-345 6789"></label>
+            <label class="field">Identity<select id="person-identity"><option>Verified</option><option>Not verified</option><option>No papers</option></select></label>
+            <label class="check"><input id="person-absent" type="checkbox"><span>Absent</span></label>
+          </div>
+          <div class="row">
+            <p>Sarah</p>
+            <button id="remove-person" class="secondary" type="button">Remove</button>
+          </div>
+          <button id="add-person" class="secondary block" type="button">Add a person</button>
+        </section>
+      `;
+    }
+
+    function house() {
+      return `
+        <p class="mark">Sokong</p>
+        <h1>Block 4</h1>
+        <section id="interview">
+          <h2>Verification Interview</h2>
+          <ol class="stages">
+            ${stageButton("Who is here", "Saved")}
+            ${stageButton("How the family formed", "Saved")}
+            ${stageButton("A day in their life", "Not saved")}
+            ${stageButton("How they are together", "Not saved")}
+            ${stageButton("The house and the meals", "Current Not saved")}
+            ${stageButton("What they need", "Not saved")}
+          </ol>
+          <h2>The house and the meals</h2>
+          <fieldset>
+            <legend>This place</legend>
+            <label class="choice"><input type="radio" name="place"><span>Own</span></label>
+            <label class="choice"><input type="radio" name="place" checked><span>Rent</span></label>
+            <label class="choice"><input type="radio" name="place"><span>Staying with someone</span></label>
+            <label class="choice"><input type="radio" name="place"><span>Temporary</span></label>
+          </fieldset>
+          <label class="field">Rent per month<input id="rent" type="text" inputmode="numeric" value="400"></label>
+          ${yesNo("behind", "Are you behind on payments?", "")}
+          ${yesNo("water", "Does it have water?", "yes")}
+          ${yesNo("electricity", "Does it have electricity?", "")}
+          <label class="field">How many rooms do people sleep in?<input id="rooms" type="text" inputmode="numeric" value="1"></label>
+          ${yesNo("safe", "Is this place safe?", "no")}
+          <label class="field">What feels unsafe?<textarea id="unsafe" rows="3">The lane is dark after the stall closes.</textarea></label>
+        </section>
+      `;
+    }
+
+    function cases() {
+      const row = (id, place, name, status) => `
+        <li><a id="case-${id}" href="/enrolments/${id}"><span class="place">${place}</span><span class="name">${name}</span><span class="case-line">${status}</span></a></li>`;
+      return `
+        <p class="mark">Sokong</p>
+        <ul id="cases" class="cases">
+          ${row(1, "Block 4", "Aminah", "Qualified · Visit 24 Nov 09:00")}
+          ${row(2, "Block 4", "Siti", "Disqualified · Visit 25 Nov 09:00")}
+          ${row(3, "Jalan 2", "Rahim", "Visit 26 Nov 14:30")}
+          ${row(4, "Jalan 2", "Noor", "No visit.")}
+        </ul>
+        <div class="actions"><button id="sign-out" class="secondary" type="button">Sign out</button></div>
+      `;
+    }
+
+    const screens = {
+      who: () => who(false),
+      "who-error": () => who(true),
+      family: () => family(false),
+      "family-phone": () => family(true),
+      people: () => peopleEmpty(),
+      "people-open": () => peopleOpen(),
+      "people-row": () => peopleRow(),
+      notes: () => notes(),
+      confirmation: () => confirmation("mary@school.example"),
+      "confirmation-no-email": () => confirmation(""),
+      "check-email": () => checkEmail(),
+      visit: () => visit(),
+      house: () => house(),
+      cases: () => cases()
+    };
+
+    const name = new URLSearchParams(location.search).get("screen") || "who";
+    document.getElementById("app").innerHTML = (screens[name] || screens.who)();
+  </script>
+</body>
+</html>
