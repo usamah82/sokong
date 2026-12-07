@@ -78,6 +78,7 @@ describe('sign up', () => {
     expect(page.text()).toContain('siti@example.com')
     expect(page.get('#sign-in').text()).toBe('Sign in')
     expect(page.get('#sign-in').attributes('href')).toBe('/sign-in')
+    expect(page.get('#sign-in').element.parentElement?.classList.contains('actions')).toBe(true)
     await page.get('#sign-in').trigger('click')
     expect(calls).toHaveLength(1)
     expect(page.text()).not.toContain('secret-token')

@@ -853,6 +853,7 @@ describe('notes for the community worker', () => {
     expect(page.text()).toContain('siti@example.com')
     expect(page.get('#sign-up').text()).toBe('Sign up')
     expect(page.get('#sign-up').attributes('href')).toBe('/sign-up')
+    expect(page.get('#sign-up').element.parentElement?.classList.contains('actions')).toBe(true)
     await page.get('#sign-up').trigger('click')
     expect(calls).toHaveLength(1)
     expect(page.find('ol.steps').exists()).toBe(false)
