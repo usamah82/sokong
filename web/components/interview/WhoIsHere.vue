@@ -280,11 +280,11 @@ defineExpose({ attempt, fail })
     </template>
     <template v-else>
       <div v-for="(person, index) in people" :key="person.person_id">
-        <div class="row">
-          <button :id="`person-row-${index}`" type="button" @click="openIndex = index">{{ personLabel(person, index) }}</button>
-          <button v-if="!person.family_member_id" :id="index === openIndex ? 'remove-person' : `remove-person-${index}`" class="secondary" type="button" @click="removeAt(index)">{{ t('interview.remove') }}</button>
+        <div v-if="index !== openIndex" class="row">
+          <button :id="`person-row-${index}`" class="name" type="button" @click="openIndex = index">{{ personLabel(person, index) }}</button>
+          <button v-if="!person.family_member_id" :id="`remove-person-${index}`" class="secondary" type="button" @click="removeAt(index)">{{ t('interview.remove') }}</button>
         </div>
-        <div v-if="index === openIndex">
+        <div v-else class="person">
       <div v-if="memberFor(openPerson)" id="enrolment-facts">
         <p class="label">{{ t('interview.enrolment') }}</p>
         <p>{{ memberFor(openPerson)!.name }}</p>
@@ -364,6 +364,7 @@ defineExpose({ attempt, fail })
           <input id="absent-reason" v-model="openPerson.absent_reason" type="text">
         </label>
       </template>
+      <button v-if="!openPerson.family_member_id" id="remove-person" class="secondary" type="button" @click="removeAt(index)">{{ t('interview.remove') }}</button>
         </div>
       </div>
       <button id="add-person" type="button" @click="addPerson">{{ t('interview.addPerson') }}</button>

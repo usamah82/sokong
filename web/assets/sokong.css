@@ -88,6 +88,16 @@ h2.label { margin: 0 0 8px; font-size: 14px; }
 
 .row p { flex: 1 1 10em; margin: 0; }
 
+.row button.name {
+  flex: 1 1 10em;
+  justify-content: flex-start;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-weight: normal;
+  text-align: left;
+}
+
 .row button { flex: 0 0 auto; }
 
 .confirm h1 { margin-bottom: 12px; }
