@@ -27,13 +27,13 @@ Each task leaves `bin/ci` green. The enrolment phone flow is complete at the che
 
 - [x] Task 1: Write the style guide
 - [x] Task 2: Name the four steps
-- [ ] Task 3: Show the phone example
+- [x] Task 3: Show the phone example
 
 ### Checkpoint: After Tasks 1–3
 
-- [ ] `bin/ci` exits 0
-- [ ] The guide matches the stylesheet tokens
-- [ ] The wizard shows Who, Family, People, and Notes, and an empty phone shows the example
+- [x] `bin/ci` exits 0
+- [x] The guide matches the stylesheet tokens
+- [x] The wizard shows Who, Family, People, and Notes, and an empty phone shows the example
 
 ### Phase 2: Enrolment screens
 

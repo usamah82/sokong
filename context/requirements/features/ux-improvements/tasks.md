@@ -61,14 +61,14 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 **Description:** While Your phone is empty, and while the family phone is empty, show "For example +60 12-345 6789." under that field. Typing removes that field's hint. An invalid phone still shows the existing error and still blocks Next.
 
 **Acceptance criteria:**
-- [ ] An empty enroler phone shows the example. A typed enroler phone does not. "Mary at the shop" still shows "Enter a phone number, for example +60 12-345 6789." and does not advance.
-- [ ] An empty family phone shows the example. The automatic self-enrolment copy, and a typed family phone, do not.
-- [ ] A dotted phone that already passes the phone rule still advances.
+- [x] An empty enroler phone shows the example. A typed enroler phone does not. "Mary at the shop" still shows "Enter a phone number, for example +60 12-345 6789." and does not advance.
+- [x] An empty family phone shows the example. The automatic self-enrolment copy, and a typed family phone, do not.
+- [x] A dotted phone that already passes the phone rule still advances.
 
 **Verification:**
-- [ ] Tests pass: `cd web && npm test -- test/nuxt/enrolment-wizard.spec.ts`
-- [ ] Build succeeds: `bin/ci` from the repository root
-- [ ] Manual check: `design/preview.html?screen=who` and `?screen=family-phone` match the hints.
+- [x] Tests pass: `cd web && npm test -- test/nuxt/enrolment-wizard.spec.ts`
+- [x] Build succeeds: `bin/ci` from the repository root
+- [x] Manual check: `design/preview.html?screen=who` and `?screen=family-phone` match the hints.
 
 **Dependencies:** Task 2
 
@@ -82,10 +82,10 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 
 ## Checkpoint: After Tasks 1–3
 
-- [ ] `bin/ci` from the repository root exits 0
-- [ ] The style guide and the stylesheet name the same tokens, and the phone padding is 16px
-- [ ] The four step names and the empty-phone example are on the wizard
-- [ ] `GET /up` still returns success
+- [x] `bin/ci` from the repository root exits 0
+- [x] The style guide and the stylesheet name the same tokens, and the phone padding is 16px
+- [x] The four step names and the empty-phone example are on the wizard
+- [x] `GET /up` still returns success
 
 ## Task 4: Close a named person
 
