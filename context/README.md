@@ -7,6 +7,7 @@ This tree is the product memory. Read it before planning or coding. Write back b
 | `product/vision.md` | Sokong, the product. Start here. |
 | `product/sokong-and-mara.pdf` | The introduction. Not a PRD. |
 | `product/concepts.md` | Mara, Sokong, the roles, and the worked story. |
+| `product/style-guide.md` | Paper, ink, type, and the rules a later screen follows. |
 | `product/master-feature-list.md` | Catalog. No row is an approved spec. |
 | `product/open-questions.md` | Human answers from 2026-10-28. Agents do not reopen them. |
 | `workflow/operating-model.md` | What is feasible, what is missing, and how a feature moves. |
