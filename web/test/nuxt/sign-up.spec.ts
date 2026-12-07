@@ -76,6 +76,8 @@ describe('sign up', () => {
     })
     expect(request.json).not.toHaveProperty('role')
     expect(page.text()).toContain('siti@example.com')
+    expect(page.get('#sign-in').text()).toBe('Sign in')
+    expect(page.get('#sign-in').attributes('href')).toBe('/sign-in')
     expect(page.text()).not.toContain('secret-token')
     expect(page.text()).not.toContain('correct horse battery staple')
     expect(page.find('#create-account').exists()).toBe(false)

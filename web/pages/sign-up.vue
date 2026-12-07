@@ -42,6 +42,7 @@ async function submit() {
     <div v-if="sent" class="confirm">
       <h1>{{ t('signUp.sent') }}</h1>
       <p class="email">{{ email }}</p>
+      <NuxtLink id="sign-in" class="primary" to="/sign-in">{{ t('confirm.signIn') }}</NuxtLink>
     </div>
     <form v-else novalidate @submit.prevent="submit">
       <h1>{{ t('signUp.title') }}</h1>

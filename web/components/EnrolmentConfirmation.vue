@@ -9,5 +9,6 @@ const shown = computed(() => props.email.trim())
     <h1>{{ t('wizard.confirmation.title') }}</h1>
     <p v-if="shown">{{ t('wizard.confirmation.signUp') }}</p>
     <p v-if="shown" class="email">{{ shown }}</p>
+    <NuxtLink v-if="shown" id="sign-up" class="primary" to="/sign-up">{{ t('confirm.signUp') }}</NuxtLink>
   </div>
 </template>

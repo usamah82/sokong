@@ -851,6 +851,8 @@ describe('notes for the community worker', () => {
     expect(page.text()).toContain(caseIn)
     expect(page.text()).toContain(signUpSentence)
     expect(page.text()).toContain('siti@example.com')
+    expect(page.get('#sign-up').text()).toBe('Sign up')
+    expect(page.get('#sign-up').attributes('href')).toBe('/sign-up')
     expect(page.find('ol.steps').exists()).toBe(false)
     expect(page.find('#submit').exists()).toBe(false)
     vi.unstubAllGlobals()
@@ -898,6 +900,7 @@ describe('notes for the community worker', () => {
     expect(calls[0]!.json).not.toHaveProperty('longitude')
     expect(page.text()).toContain(caseIn)
     expect(page.text()).not.toContain(signUpSentence)
+    expect(page.find('#sign-up').exists()).toBe(false)
     vi.unstubAllGlobals()
   })
 
