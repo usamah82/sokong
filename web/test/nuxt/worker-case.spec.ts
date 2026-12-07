@@ -465,6 +465,7 @@ describe('worker cases', () => {
   })
 
   it('formats a visit in the browser zone and flags a time past a week', () => {
+    expect(formatVisit('2026-11-24T01:00:00Z', 'UTC')).toBe('24 November 2026 at 01:00')
     expect(formatVisit('2026-11-24T01:00:00Z', 'Asia/Kuala_Lumpur')).toBe('24 November 2026 at 09:00')
     expect(visitIsLate('2026-11-17T01:00:00Z', '2026-11-24T01:00:00Z')).toBe(false)
     expect(visitIsLate('2026-11-17T01:00:00Z', '2026-11-24T01:00:01Z')).toBe(true)
@@ -537,6 +538,10 @@ describe('worker cases', () => {
     const shown = page.get('#visit-clock')
     expect(shown.attributes('datetime')).toBe('2026-11-24T01:00:00Z')
     expect(shown.text()).toBe(formatVisit('2026-11-24T01:00:00Z', Intl.DateTimeFormat().resolvedOptions().timeZone))
+    const interview = page.get('#interview').text()
+    expect(interview).not.toContain('Visit time')
+    expect(interview).not.toContain('Bringing a basket')
+    expect(interview).not.toContain('Assigned workers')
     expect(page.text()).toContain('This visit is later than a week after the enrolment.')
     expect(page.text()).toContain('Verification Interview')
     vi.unstubAllGlobals()
