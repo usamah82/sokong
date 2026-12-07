@@ -193,14 +193,14 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 **Description:** On The house and the meals, replace the selects for behind on payments, water, electricity, and safe with a row of two buttons, Yes and No. The chosen button is the primary control. The other is secondary. Neither is primary until one is chosen. Follow-ups stay as they are. Other Yes and No controls on the visit stay selects or radios.
 
 **Acceptance criteria:**
-- [ ] Those four questions are buttons on one row. Water chosen as Yes paints Yes with the accent fill. Safe chosen as No paints No and still shows "What feels unsafe?"
-- [ ] Behind on payments is absent until the place is Rent, and it starts with neither button primary. Electricity can stay unanswered.
-- [ ] A saved house still renders as text. A bad room count still stays on the stage. Working, school, consent, and the other Yes and No questions are unchanged.
+- [x] Those four questions are buttons on one row. Water chosen as Yes paints Yes with the accent fill. Safe chosen as No paints No and still shows "What feels unsafe?"
+- [x] Behind on payments is absent until the place is Rent, and it starts with neither button primary. Electricity can stay unanswered.
+- [x] A saved house still renders as text. A bad room count still stays on the stage. Working, school, consent, and the other Yes and No questions are unchanged.
 
 **Verification:**
-- [ ] Tests pass: `cd web && npm test -- test/nuxt/worker-case.spec.ts`
-- [ ] Build succeeds: `bin/ci` from the repository root
-- [ ] Manual check: `design/preview.html?screen=house` matches the button rows.
+- [x] Tests pass: `cd web && npm test -- test/nuxt/worker-case.spec.ts`
+- [x] Build succeeds: `bin/ci` from the repository root
+- [x] Manual check: `design/preview.html?screen=house` matches the button rows.
 
 **Dependencies:** Task 7
 
@@ -216,14 +216,14 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 **Description:** Replace the person tabs with one row per person. The row shows the name. One row is open and shows the fields the verification-visit spec already lists. Opening a row closes the other and does not save the stage. An enrolment person has no Remove. A person the visit added has Remove on that row.
 
 **Acceptance criteria:**
-- [ ] There is no person tab. Aminah's row can be open while Sarah's row shows her name and Remove. Opening Sarah closes Aminah's fields.
-- [ ] Switching person does not send a PUT. Next, Back, and the stage list still save Who is here by the existing rule.
-- [ ] The open row still has Full name, Birth date, Gender, Phone, Identity, Documents, and Absent. An enrolment person cannot be removed. A blank added name still stays on the stage.
+- [x] There is no person tab. Aminah's row can be open while Sarah's row shows her name and Remove. Opening Sarah closes Aminah's fields.
+- [x] Switching person does not send a PUT. Next, Back, and the stage list still save Who is here by the existing rule.
+- [x] The open row still has Full name, Birth date, Gender, Phone, Identity, Documents, and Absent. An enrolment person cannot be removed. A blank added name still stays on the stage.
 
 **Verification:**
-- [ ] Tests pass: `cd web && npm test -- test/nuxt/worker-case.spec.ts`
-- [ ] Build succeeds: `bin/ci` from the repository root
-- [ ] Manual check: the people on `design/preview.html?screen=visit` match the rows.
+- [x] Tests pass: `cd web && npm test -- test/nuxt/worker-case.spec.ts`
+- [x] Build succeeds: `bin/ci` from the repository root
+- [x] Manual check: the people on `design/preview.html?screen=visit` match the rows.
 
 **Dependencies:** Task 8
 
@@ -236,10 +236,10 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 
 ## Checkpoint: After Tasks 7–9
 
-- [ ] `bin/ci` from the repository root exits 0
-- [ ] A saved visit shows the long sentence once, the four house questions are button rows, and Who is here is rows
-- [ ] Switching person does not save, and leaving the stage still does
-- [ ] The mark, the mail, and the stored visit are unchanged
+- [x] `bin/ci` from the repository root exits 0
+- [x] A saved visit shows the long sentence once, the four house questions are button rows, and Who is here is rows
+- [x] Switching person does not save, and leaving the stage still does
+- [x] The mark, the mail, and the stored visit are unchanged
 
 ## Task 10: Give each case one status line
 

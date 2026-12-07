@@ -49,13 +49,13 @@ Each task leaves `bin/ci` green. The enrolment phone flow is complete at the che
 ### Phase 3: The visit
 
 - [x] Task 7: Show the visit sentence once
-- [ ] Task 8: Put Yes and No on one row
-- [ ] Task 9: List Who is here as rows
+- [x] Task 8: Put Yes and No on one row
+- [x] Task 9: List Who is here as rows
 
 ### Checkpoint: After Tasks 7–9
 
-- [ ] `bin/ci` exits 0
-- [ ] A saved visit shows the long sentence, house questions use the two buttons, and one person row is open
+- [x] `bin/ci` exits 0
+- [x] A saved visit shows the long sentence, house questions use the two buttons, and one person row is open
 
 ### Phase 4: The case list
 

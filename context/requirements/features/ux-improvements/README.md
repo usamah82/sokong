@@ -13,7 +13,7 @@ The catalog row is F39. It revises the screens of F04–F07. It does not add a n
 - Design: [design.md](design.md)
 - Plan: [plan.md](plan.md)
 - Tasks: [tasks.md](tasks.md)
-- Pull requests: [#74](https://github.com/usamah82/sokong/pull/74), [#75](https://github.com/usamah82/sokong/pull/75), [#76](https://github.com/usamah82/sokong/pull/76), [#77](https://github.com/usamah82/sokong/pull/77), [#78](https://github.com/usamah82/sokong/pull/78), [#79](https://github.com/usamah82/sokong/pull/79), [#80](https://github.com/usamah82/sokong/pull/80), [#81](https://github.com/usamah82/sokong/pull/81)
+- Pull requests: [#74](https://github.com/usamah82/sokong/pull/74), [#75](https://github.com/usamah82/sokong/pull/75), [#76](https://github.com/usamah82/sokong/pull/76), [#77](https://github.com/usamah82/sokong/pull/77), [#78](https://github.com/usamah82/sokong/pull/78), [#79](https://github.com/usamah82/sokong/pull/79), [#80](https://github.com/usamah82/sokong/pull/80), [#81](https://github.com/usamah82/sokong/pull/81), [#82](https://github.com/usamah82/sokong/pull/82), [#83](https://github.com/usamah82/sokong/pull/83)
 
 ## Status
 
