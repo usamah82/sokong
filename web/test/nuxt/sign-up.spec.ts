@@ -78,6 +78,8 @@ describe('sign up', () => {
     expect(page.text()).toContain('siti@example.com')
     expect(page.get('#sign-in').text()).toBe('Sign in')
     expect(page.get('#sign-in').attributes('href')).toBe('/sign-in')
+    await page.get('#sign-in').trigger('click')
+    expect(calls).toHaveLength(1)
     expect(page.text()).not.toContain('secret-token')
     expect(page.text()).not.toContain('correct horse battery staple')
     expect(page.find('#create-account').exists()).toBe(false)
