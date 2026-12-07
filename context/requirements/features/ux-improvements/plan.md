@@ -48,7 +48,7 @@ Each task leaves `bin/ci` green. The enrolment phone flow is complete at the che
 
 ### Phase 3: The visit
 
-- [ ] Task 7: Show the visit sentence once
+- [x] Task 7: Show the visit sentence once
 - [ ] Task 8: Put Yes and No on one row
 - [ ] Task 9: List Who is here as rows
 

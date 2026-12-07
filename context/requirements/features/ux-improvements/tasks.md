@@ -171,14 +171,14 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 **Description:** When a visit time is saved, the worker case shows the existing long sentence in the viewer's zone. Visit time, Bringing a basket, and Assigned workers appear in Pre-visit only. The control that sets or changes the time may stay.
 
 **Acceptance criteria:**
-- [ ] `2026-11-24T01:00:00Z` is "24 November 2026 at 01:00" in UTC and "24 November 2026 at 09:00" in `Asia/Kuala_Lumpur`. The sentence is on screen whenever a time is saved.
-- [ ] The interview section does not show Visit time, Bringing a basket, or Assigned workers.
-- [ ] An empty or unparseable time still shows "Visit time is invalid" and does not send. Changing the time still works.
+- [x] `2026-11-24T01:00:00Z` is "24 November 2026 at 01:00" in UTC and "24 November 2026 at 09:00" in `Asia/Kuala_Lumpur`. The sentence is on screen whenever a time is saved.
+- [x] The interview section does not show Visit time, Bringing a basket, or Assigned workers.
+- [x] An empty or unparseable time still shows "Visit time is invalid" and does not send. Changing the time still works.
 
 **Verification:**
-- [ ] Tests pass: `cd web && npm test -- test/nuxt/worker-case.spec.ts`
-- [ ] Build succeeds: `bin/ci` from the repository root
-- [ ] Manual check: `design/preview.html?screen=visit` matches the sentence above the stage list.
+- [x] Tests pass: `cd web && npm test -- test/nuxt/worker-case.spec.ts`
+- [x] Build succeeds: `bin/ci` from the repository root
+- [x] Manual check: `design/preview.html?screen=visit` matches the sentence above the stage list.
 
 **Dependencies:** Task 1
 
