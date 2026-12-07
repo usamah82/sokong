@@ -37,7 +37,7 @@ Each task leaves `bin/ci` green. The enrolment phone flow is complete at the che
 
 ### Phase 2: Enrolment screens
 
-- [ ] Task 4: Close a named person
+- [x] Task 4: Close a named person
 - [ ] Task 5: Summarize the notes
 - [ ] Task 6: Add Sign up and Sign in
 

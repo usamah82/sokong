@@ -92,14 +92,14 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 **Description:** On People, Add a person opens the same fields the head has. Done closes those fields only when the name is not blank. A closed person is one row with Edit and Remove. A blank name stays open. Next still allows zero other people and still blocks a blank name.
 
 **Acceptance criteria:**
-- [ ] A person with no name shows the fields, and Done leaves them open. Sarah, age 15, with in education checked, closes to "Sarah, 15, in education". Sarah with no age and education unchecked closes to "Sarah".
-- [ ] The closed row shows Edit and Remove and hides the other fields. Edit opens the fields. Remove deletes that person.
-- [ ] Next works with nobody else. Next stays blocked while any added person has a blank name. Back and return keep each named person closed and keep what was typed.
+- [x] A person with no name shows the fields, and Done leaves them open. Sarah, age 15, with in education checked, closes to "Sarah, 15, in education". Sarah with no age and education unchecked closes to "Sarah".
+- [x] The closed row shows Edit and Remove and hides the other fields. Edit opens the fields. Remove deletes that person.
+- [x] Next works with nobody else. Next stays blocked while any added person has a blank name. Back and return keep each named person closed and keep what was typed.
 
 **Verification:**
-- [ ] Tests pass: `cd web && npm test -- test/nuxt/enrolment-wizard.spec.ts`
-- [ ] Build succeeds: `bin/ci` from the repository root
-- [ ] Manual check: `design/preview.html?screen=people-row` matches the closed row.
+- [x] Tests pass: `cd web && npm test -- test/nuxt/enrolment-wizard.spec.ts`
+- [x] Build succeeds: `bin/ci` from the repository root
+- [x] Manual check: `design/preview.html?screen=people-row` matches the closed row.
 
 **Dependencies:** Task 3
 
