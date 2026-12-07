@@ -116,14 +116,14 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 **Description:** Above the notes fields, show the place, the head, the count of other people who have a name, and the help selected on that stage. The lines update as those values change. The fields under them stay how to find them, the help choices, the other-help field, and Submit.
 
 **Acceptance criteria:**
-- [ ] The lines are `Place: {place name}`, `Head: {head name}`, and `Other people: {count}`. The count ignores an added person whose name is blank.
-- [ ] The help line joins the selected labels in checkbox order with ", ". A non-blank other-help value is the last item, joined the same way. With nothing selected and that field blank, the line is "No help was named."
-- [ ] Changing a checkbox or the other-help text updates the help line. Submit still sends the same enrolment body.
+- [x] The lines are `Place: {place name}`, `Head: {head name}`, and `Other people: {count}`. The count ignores an added person whose name is blank.
+- [x] The help line joins the selected labels in checkbox order with ", ". A non-blank other-help value is the last item, joined the same way. With nothing selected and that field blank, the line is "No help was named."
+- [x] Changing a checkbox or the other-help text updates the help line. Submit still sends the same enrolment body.
 
 **Verification:**
-- [ ] Tests pass: `cd web && npm test -- test/nuxt/enrolment-wizard.spec.ts`
-- [ ] Build succeeds: `bin/ci` from the repository root
-- [ ] Manual check: `design/preview.html?screen=notes` matches the four lines.
+- [x] Tests pass: `cd web && npm test -- test/nuxt/enrolment-wizard.spec.ts`
+- [x] Build succeeds: `bin/ci` from the repository root
+- [x] Manual check: `design/preview.html?screen=notes` matches the four lines.
 
 **Dependencies:** Task 4
 
