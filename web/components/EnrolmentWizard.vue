@@ -33,6 +33,12 @@ const confirmed = ref(false)
 const submitError = ref('')
 const submitting = ref(false)
 const { t } = useI18n()
+const stepNames = computed(() => [
+  t('wizard.steps.who'),
+  t('wizard.steps.family'),
+  t('wizard.steps.people'),
+  t('wizard.steps.notes')
+])
 
 watch(place, (value) => {
   const current = suggestion.value
@@ -117,7 +123,13 @@ const familyPhoneShown = computed({
 <template>
   <main class="phone">
     <p class="mark">{{ t('wizard.mark') }}</p>
-    <p v-if="!confirmed" class="step">{{ t('wizard.step', { current: stage, total: 4 }) }}</p>
+    <ol v-if="!confirmed" class="steps">
+      <li v-for="(name, index) in stepNames" :key="name">
+        {{ name }}
+        <span v-if="stage === index + 1" class="stage-status">{{ t('wizard.current') }}</span>
+        <span v-else-if="index + 1 > stage" class="stage-status">{{ t('wizard.notYet') }}</span>
+      </li>
+    </ol>
     <EnrolmentConfirmation v-if="confirmed" :email="email" />
     <template v-else>
     <StageEnroler

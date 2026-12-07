@@ -8,6 +8,9 @@ import IndexPage from '../../pages/index.vue'
 const copy = JSON.parse(
   readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../i18n/locales/en.json'), 'utf8')
 ).wizard as {
+  steps: { who: string, family: string, people: string, notes: string }
+  current: string
+  notYet: string
   enroler: {
     title: string
     self: string
@@ -17,6 +20,31 @@ const copy = JSON.parse(
     phoneError: string
   }
   family: { title: string }
+}
+
+const stepNames = [ copy.steps.who, copy.steps.family, copy.steps.people, copy.steps.notes ]
+const stylesheet = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../assets/sokong.css'), 'utf8')
+const stepRule = stylesheet.slice(stylesheet.indexOf('.steps {'), stylesheet.indexOf('}', stylesheet.indexOf('.steps {')) + 1)
+
+function expectSteps(page: Awaited<ReturnType<typeof mountSuspended>>, current: number) {
+  expect(stepNames).toEqual([ 'Who', 'Family', 'People', 'Notes' ])
+  expect(copy.current).toBe('Current')
+  expect(copy.notYet).toBe('Not yet')
+  const items = page.findAll('ol.steps > li')
+  expect(items).toHaveLength(4)
+  items.forEach((item, index) => {
+    const step = index + 1
+    expect(item.text()).toContain(stepNames[index])
+    expect(item.find('button').exists()).toBe(false)
+    expect(item.find('a').exists()).toBe(false)
+    if (step === current) expect(item.text()).toContain(copy.current)
+    else expect(item.text()).not.toContain(copy.current)
+    if (step > current) expect(item.text()).toContain(copy.notYet)
+    else expect(item.text()).not.toContain(copy.notYet)
+  })
+  expect(page.text()).not.toMatch(/Step \d of 4/)
+  expect(stepRule).not.toMatch(/display:\s*flex/)
+  expect(stepRule).not.toMatch(/flex-direction:\s*row/)
 }
 
 const enroler = copy.enroler
@@ -39,7 +67,7 @@ describe('who is enrolling', () => {
     expect(page.text()).toContain(enroler.consentSelf)
     expect(page.text()).not.toContain(enroler.consentBehalf)
     expect(page.text()).not.toContain(enroler.phoneError)
-    expect(page.text()).toContain('Step 1 of 4')
+    expectSteps(page, 1)
     expect(page.text()).toContain(enroler.title)
     expect(page.get('button.primary').attributes('disabled')).toBeDefined()
 
@@ -74,10 +102,10 @@ describe('who is enrolling', () => {
     await page.get('#phone').setValue('012-345 6789')
     await page.get('button.primary').trigger('click')
     expect(page.text()).toContain(copy.family.title)
-    expect(page.text()).toContain('Step 2 of 4')
+    expectSteps(page, 2)
 
     await goBack(page)
-    expect(page.text()).toContain('Step 1 of 4')
+    expectSteps(page, 1)
     expect(page.get<HTMLInputElement>('#phone').element.value).toBe('012-345 6789')
     expect(page.get<HTMLInputElement>('#email').element.value).toBe('')
 
@@ -91,7 +119,7 @@ describe('who is enrolling', () => {
     expect(page.get<HTMLInputElement>('#email').element.value).toBe('siti@example.com')
     expect(page.get('input[value="behalf"]').element.checked).toBe(true)
     expect(page.text()).toContain(enroler.consentBehalf)
-    expect(page.text()).toContain('Step 1 of 4')
+    expectSteps(page, 1)
   })
 
   it('advances from a dotted phone and from submit, even when the email is not an address', async () => {
@@ -135,7 +163,7 @@ describe('the family', () => {
     await openFamily(page)
 
     expect(page.text()).toContain('The family')
-    expect(page.text()).toContain('Step 2 of 4')
+    expectSteps(page, 2)
     expect(page.text()).toContain('Head of the family')
     expect(page.get('button.primary').attributes('disabled')).toBeDefined()
 
@@ -158,7 +186,7 @@ describe('the family', () => {
 
     await page.get('button.primary').trigger('click')
     expect(page.text()).toContain('Other people in the family')
-    expect(page.text()).toContain('Step 3 of 4')
+    expectSteps(page, 3)
 
     await goBack(page)
     expect(page.get<HTMLInputElement>('#place').element.value).toBe('Block 4')
@@ -510,18 +538,18 @@ describe('other people in the family', () => {
     await page.get('button.primary').trigger('click')
 
     expect(page.text()).toContain('Other people in the family')
-    expect(page.text()).toContain('Step 3 of 4')
+    expectSteps(page, 3)
     expect(page.text()).toContain('You can add other people, or continue if the head is the only person.')
     expect(page.text()).not.toContain('Head of the family')
     expect(page.find('#head-name').exists()).toBe(false)
     expect(page.get('button.primary').attributes('disabled')).toBeUndefined()
 
     await page.get('button.primary').trigger('click')
-    expect(page.text()).toContain('Step 4 of 4')
+    expectSteps(page, 4)
     expect(page.text()).not.toContain('Other people in the family')
 
     await goBack(page)
-    expect(page.text()).toContain('Step 3 of 4')
+    expectSteps(page, 3)
     await clickLabel(page, 'Add a person')
     expect(page.text()).not.toContain('You can add other people, or continue if the head is the only person.')
     expect(page.text()).toContain('Person')
@@ -530,7 +558,7 @@ describe('other people in the family', () => {
     await page.get('#member-0-name').setValue('   ')
     expect(page.get('button.primary').attributes('disabled')).toBeDefined()
     await page.get('button.primary').trigger('click')
-    expect(page.text()).toContain('Step 3 of 4')
+    expectSteps(page, 3)
 
     await page.get('#member-0-name').setValue('Sarah')
     await page.get('#member-0-age').setValue('15')
@@ -574,7 +602,7 @@ describe('other people in the family', () => {
     expect(page.get<HTMLInputElement>('#place').element.value).toBe('Block 4')
     await page.get('button.primary').trigger('click')
 
-    expect(page.text()).toContain('Step 3 of 4')
+    expectSteps(page, 3)
     expect(page.get<HTMLInputElement>('#member-0-name').element.value).toBe('Yusof')
     expect(page.text()).not.toContain('Sarah')
     expect(page.get<HTMLInputElement>('input[name="member-0-gender"][value="male"]').element.checked).toBe(true)
@@ -658,7 +686,7 @@ describe('notes for the community worker', () => {
     await page.get('button.primary').trigger('click')
 
     expect(page.text()).toContain('Notes for the community worker')
-    expect(page.text()).toContain('Step 4 of 4')
+    expectSteps(page, 4)
     expect(page.text()).toContain('Food')
     expect(page.text()).toContain('Clothing')
     expect(page.text()).toContain('School supplies')
@@ -672,7 +700,7 @@ describe('notes for the community worker', () => {
     await page.get('input[value="school_supplies"]').setValue(true)
     await page.get('input[value="food"]').setValue(true)
     await goBack(page)
-    expect(page.text()).toContain('Step 3 of 4')
+    expectSteps(page, 3)
     await page.get('button.primary').trigger('click')
     expect(page.get<HTMLTextAreaElement>('#how-to-find').element.value).toBe('Blue door beside the food stall.')
     expect(page.get<HTMLTextAreaElement>('#other-help').element.value).toBe('A school uniform')
@@ -732,7 +760,7 @@ describe('notes for the community worker', () => {
     expect(page.text()).toContain(caseIn)
     expect(page.text()).toContain(signUpSentence)
     expect(page.text()).toContain('siti@example.com')
-    expect(page.text()).not.toContain('Step 4 of 4')
+    expect(page.find('ol.steps').exists()).toBe(false)
     expect(page.find('#submit').exists()).toBe(false)
     vi.unstubAllGlobals()
   })

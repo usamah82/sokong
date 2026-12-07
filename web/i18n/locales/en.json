@@ -192,7 +192,14 @@
   },
   "wizard": {
     "mark": "Sokong",
-    "step": "Step {current} of {total}",
+    "steps": {
+      "who": "Who",
+      "family": "Family",
+      "people": "People",
+      "notes": "Notes"
+    },
+    "current": "Current",
+    "notYet": "Not yet",
     "next": "Next",
     "back": "Back",
     "enroler": {

@@ -36,10 +36,15 @@ body {
   color: var(--muted);
 }
 
-.step {
-  margin: 20px 0 0;
-  font-size: 13px;
-  color: var(--muted);
+.steps {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  margin: 0 0 4px;
+  color: var(--ink);
 }
 
 h1 {
