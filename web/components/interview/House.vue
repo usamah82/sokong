@@ -135,38 +135,38 @@ defineExpose({ attempt, fail })
         <label class="field">{{ t('interview.rentPerMonth') }}
           <input id="rent-per-month" v-model="rent" type="text" inputmode="numeric" :aria-invalid="error === t('interview.rentInvalid')">
         </label>
-        <label class="field">{{ t('interview.behind') }}
-          <select id="behind-on-payments" v-model="behind">
-            <option value="" />
-            <option value="yes">{{ t('worker.yes') }}</option>
-            <option value="no">{{ t('worker.no') }}</option>
-          </select>
-        </label>
+        <div id="behind-on-payments" class="field">
+          <p class="label">{{ t('interview.behind') }}</p>
+          <div class="yesno">
+            <button id="behind-yes" type="button" :class="behind === 'yes' ? 'primary' : 'secondary'" @click="behind = 'yes'">{{ t('worker.yes') }}</button>
+            <button id="behind-no" type="button" :class="behind === 'no' ? 'primary' : 'secondary'" @click="behind = 'no'">{{ t('worker.no') }}</button>
+          </div>
+        </div>
       </template>
-      <label class="field">{{ t('interview.water') }}
-        <select id="has-water" v-model="water">
-          <option value="" />
-          <option value="yes">{{ t('worker.yes') }}</option>
-          <option value="no">{{ t('worker.no') }}</option>
-        </select>
-      </label>
-      <label class="field">{{ t('interview.electricity') }}
-        <select id="has-electricity" v-model="electricity">
-          <option value="" />
-          <option value="yes">{{ t('worker.yes') }}</option>
-          <option value="no">{{ t('worker.no') }}</option>
-        </select>
-      </label>
+      <div id="has-water" class="field">
+        <p class="label">{{ t('interview.water') }}</p>
+        <div class="yesno">
+          <button id="water-yes" type="button" :class="water === 'yes' ? 'primary' : 'secondary'" @click="water = 'yes'">{{ t('worker.yes') }}</button>
+          <button id="water-no" type="button" :class="water === 'no' ? 'primary' : 'secondary'" @click="water = 'no'">{{ t('worker.no') }}</button>
+        </div>
+      </div>
+      <div id="has-electricity" class="field">
+        <p class="label">{{ t('interview.electricity') }}</p>
+        <div class="yesno">
+          <button id="electricity-yes" type="button" :class="electricity === 'yes' ? 'primary' : 'secondary'" @click="electricity = 'yes'">{{ t('worker.yes') }}</button>
+          <button id="electricity-no" type="button" :class="electricity === 'no' ? 'primary' : 'secondary'" @click="electricity = 'no'">{{ t('worker.no') }}</button>
+        </div>
+      </div>
       <label class="field">{{ t('interview.rooms') }}
         <input id="sleeping-rooms" v-model="rooms" type="text" inputmode="numeric">
       </label>
-      <label class="field">{{ t('interview.safe') }}
-        <select id="safe" v-model="safe">
-          <option value="" />
-          <option value="yes">{{ t('worker.yes') }}</option>
-          <option value="no">{{ t('worker.no') }}</option>
-        </select>
-      </label>
+      <div id="safe" class="field">
+        <p class="label">{{ t('interview.safe') }}</p>
+        <div class="yesno">
+          <button id="safe-yes" type="button" :class="safe === 'yes' ? 'primary' : 'secondary'" @click="safe = 'yes'">{{ t('worker.yes') }}</button>
+          <button id="safe-no" type="button" :class="safe === 'no' ? 'primary' : 'secondary'" @click="safe = 'no'">{{ t('worker.no') }}</button>
+        </div>
+      </div>
       <label v-if="safe === 'no'" class="field">{{ t('interview.unsafe') }}
         <textarea id="unsafe-detail" v-model="unsafe" rows="2" />
       </label>

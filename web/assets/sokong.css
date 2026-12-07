@@ -219,11 +219,13 @@ button.block {
 
 .stage-status { color: var(--muted); font-size: 14px; }
 
-.actions {
+.actions, .yesno {
   display: flex;
   gap: 8px;
   margin-top: 8px;
 }
+
+.yesno button { flex: 1; }
 
 button, a.primary {
   display: inline-flex;
