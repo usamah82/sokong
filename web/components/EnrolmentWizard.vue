@@ -125,7 +125,7 @@ const familyPhoneShown = computed({
     <p class="mark">{{ t('wizard.mark') }}</p>
     <ol v-if="!confirmed" class="steps">
       <li v-for="(name, index) in stepNames" :key="name">
-        {{ name }}
+        <span>{{ name }}</span>
         <span v-if="stage === index + 1" class="stage-status">{{ t('wizard.current') }}</span>
         <span v-else-if="index + 1 > stage" class="stage-status">{{ t('wizard.notYet') }}</span>
       </li>

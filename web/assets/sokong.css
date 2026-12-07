@@ -37,14 +37,18 @@ body {
 }
 
 .steps {
-  margin: 16px 0 0;
+  margin: 16px 0;
   padding: 0;
   list-style: none;
 }
 
 .steps li {
-  margin: 0 0 4px;
-  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 h1 {

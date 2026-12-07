@@ -25,6 +25,7 @@ const copy = JSON.parse(
 const stepNames = [ copy.steps.who, copy.steps.family, copy.steps.people, copy.steps.notes ]
 const stylesheet = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../assets/sokong.css'), 'utf8')
 const stepRule = stylesheet.slice(stylesheet.indexOf('.steps {'), stylesheet.indexOf('}', stylesheet.indexOf('.steps {')) + 1)
+const stepItem = stylesheet.slice(stylesheet.indexOf('.steps li {'), stylesheet.indexOf('}', stylesheet.indexOf('.steps li {')) + 1)
 
 function expectSteps(page: Awaited<ReturnType<typeof mountSuspended>>, current: number) {
   expect(stepNames).toEqual([ 'Who', 'Family', 'People', 'Notes' ])
@@ -45,6 +46,8 @@ function expectSteps(page: Awaited<ReturnType<typeof mountSuspended>>, current: 
   expect(page.text()).not.toMatch(/Step \d of 4/)
   expect(stepRule).not.toMatch(/display:\s*flex/)
   expect(stepRule).not.toMatch(/flex-direction:\s*row/)
+  expect(stepItem).toContain('justify-content: space-between')
+  expect(stepItem).toContain('border-bottom: 1px solid var(--line)')
 }
 
 const enroler = copy.enroler
