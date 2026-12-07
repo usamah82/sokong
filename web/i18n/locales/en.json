@@ -170,6 +170,10 @@
     "in": "This case is in.",
     "noVisit": "No visit is set.",
     "visitSet": "A visit is set for {time}.",
+    "listQualified": "Qualified · Visit {when}",
+    "listDisqualified": "Disqualified · Visit {when}",
+    "listVisit": "Visit {when}",
+    "listNone": "No visit.",
     "missing": "This case is not available.",
     "signOut": "Sign out"
   },

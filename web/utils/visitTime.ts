@@ -1,4 +1,8 @@
 const weekMs = 7 * 24 * 60 * 60 * 1000
+const months = [ 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec' ]
+
+type CaseOutcome = 'qualified' | 'disqualified' | null
+type Translate = (key: string, named?: Record<string, unknown>) => string
 
 export function formatVisit(iso: string, timeZone: string): string {
   const parts = new Intl.DateTimeFormat('en-GB', {
@@ -12,6 +16,27 @@ export function formatVisit(iso: string, timeZone: string): string {
   }).formatToParts(new Date(iso))
   const value = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? ''
   return `${value('day')} ${value('month')} ${value('year')} at ${value('hour')}:${value('minute')}`
+}
+
+export function formatCaseVisit(iso: string, timeZone: string): string {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone,
+    day: 'numeric',
+    month: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(new Date(iso))
+  const value = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value ?? ''
+  const month = months[Number(value('month')) - 1] ?? ''
+  return `${value('day')} ${month} ${value('hour')}:${value('minute')}`
+}
+
+export function caseStatus(outcome: CaseOutcome, when: string | null, translate: Translate): string {
+  if (outcome === 'qualified') return translate('progress.listQualified', { when })
+  if (outcome === 'disqualified') return translate('progress.listDisqualified', { when })
+  if (when) return translate('progress.listVisit', { when })
+  return translate('progress.listNone')
 }
 
 export function visitIsLate(submittedAt: string, visitAt: string): boolean {

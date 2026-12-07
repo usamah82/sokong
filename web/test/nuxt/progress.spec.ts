@@ -2,7 +2,7 @@ import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import EnrolmentDetail from '../../pages/enrolments/[id].vue'
 import EnrolmentsPage from '../../pages/enrolments/index.vue'
-import { formatVisit } from '../../utils/visitTime'
+import { formatCaseVisit, formatVisit } from '../../utils/visitTime'
 
 const quiet = 'This case is in. No one has looked. No visit is set.'
 const missing = 'This case is not available.'
@@ -97,18 +97,19 @@ describe('submitter progress', () => {
     const row = page.get('#case-case-new')
     const lines = row.findAll('span')
     expect(lines[0]!.text()).toBe('Block 4 Rahim')
-    expect(lines[1]!.text()).toBe(`A visit is set for ${formatVisit(visit, zone)}.`)
+    expect(lines[1]!.text()).toBe(`Qualified · Visit ${formatCaseVisit(visit, zone)}`)
     expect(lines[1]!.classes()).toContain('case-line')
-    expect(lines[2]!.text()).toBe('This family is qualified.')
-    expect(lines[2]!.classes()).toContain('case-line')
-    expect(lines).toHaveLength(3)
+    expect(lines).toHaveLength(2)
+    expect(row.text()).not.toContain('A visit is set for')
+    expect(row.text()).not.toContain('No visit is set.')
+    expect(row.text()).not.toContain('This family is qualified.')
     expect(row.attributes('href')).toBe('/enrolments/case-new')
     const other = page.get('#case-case-old')
-    const quiet = other.findAll('span')
-    expect(quiet[0]!.text()).toBe('Block 2 Mina')
-    expect(quiet[1]!.text()).toBe('No visit is set.')
-    expect(quiet[1]!.classes()).toContain('case-line')
-    expect(quiet).toHaveLength(2)
+    const quietLines = other.findAll('span')
+    expect(quietLines[0]!.text()).toBe('Block 2 Mina')
+    expect(quietLines[1]!.text()).toBe('No visit.')
+    expect(quietLines[1]!.classes()).toContain('case-line')
+    expect(quietLines).toHaveLength(2)
     expect(page.find('#sign-out').exists()).toBe(true)
     vi.unstubAllGlobals()
   })

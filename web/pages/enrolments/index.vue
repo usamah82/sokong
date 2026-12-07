@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import type { SubmitterEnrolment, WorkerSummary } from '../../composables/useApi'
-import { formatVisit } from '../../utils/visitTime'
+import { caseStatus, formatCaseVisit } from '../../utils/visitTime'
 
 const enrolments = ref<Array<SubmitterEnrolment | WorkerSummary>>([])
 const unlinked = ref(false)
@@ -27,10 +27,10 @@ function outcomeOf(enrolment: SubmitterEnrolment | WorkerSummary) {
   return outcome === 'qualified' || outcome === 'disqualified' ? outcome : null
 }
 
-function visitLine(enrolment: SubmitterEnrolment | WorkerSummary) {
+function statusLine(enrolment: SubmitterEnrolment | WorkerSummary) {
   const instant = visitAt(enrolment)
-  if (!instant) return t('progress.noVisit')
-  return t('progress.visitSet', { time: formatVisit(instant, zone) })
+  const when = instant ? formatCaseVisit(instant, zone) : null
+  return caseStatus(outcomeOf(enrolment), when, (key, named) => t(key, named ?? {}))
 }
 
 onMounted(async () => {
@@ -80,9 +80,7 @@ async function endSession() {
       <li v-for="enrolment in enrolments" :key="enrolment.id">
         <NuxtLink :id="`case-${enrolment.id}`" :to="`/enrolments/${enrolment.id}`">
           <span>{{ enrolment.place_name }} {{ headName(enrolment) }}</span>
-          <span class="case-line">{{ visitLine(enrolment) }}</span>
-          <span v-if="outcomeOf(enrolment) === 'qualified'" class="case-line">{{ t('worker.qualified') }}</span>
-          <span v-else-if="outcomeOf(enrolment) === 'disqualified'" class="case-line">{{ t('worker.disqualified') }}</span>
+          <span class="case-line">{{ statusLine(enrolment) }}</span>
         </NuxtLink>
       </li>
     </ul>

@@ -2,7 +2,7 @@ import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import EnrolmentDetail from '../../pages/enrolments/[id].vue'
 import EnrolmentsPage from '../../pages/enrolments/index.vue'
-import { formatVisit, visitIsLate } from '../../utils/visitTime'
+import { caseStatus, formatCaseVisit, formatVisit, visitIsLate } from '../../utils/visitTime'
 
 const unlinked = 'No locality is linked to this account.'
 const empty = 'No enrolments yet.'
@@ -281,7 +281,8 @@ describe('worker cases', () => {
       expect(page.get('#case-case-1').text()).toContain('Rahim')
     })
     expect(page.get('#case-case-1').text()).toContain('Block 4')
-    expect(page.get('#case-case-1').text()).toContain('No visit is set.')
+    expect(page.get('#case-case-1').text()).toContain('No visit.')
+    expect(page.get('#case-case-1').text()).not.toContain('No visit is set.')
     expect(page.get('#case-case-1').attributes('href')).toBe('/enrolments/case-1')
     expect(calls).toHaveLength(1)
     expect(calls[0]!.method).toBe('GET')
@@ -295,7 +296,8 @@ describe('worker cases', () => {
     const visit = '2026-11-24T01:00:00Z'
     const marked = { ...summary, visit_at: visit, outcome: 'disqualified' }
     const open = { ...summary, id: 'case-2', place_name: 'Block 2', head_name: 'Mina', visit_at: null, outcome: null }
-    stubFetch(() => ({ status: 200, body: [ marked, open ] }))
+    const visiting = { ...summary, id: 'case-3', place_name: 'Block 3', head_name: 'Ali', visit_at: visit, outcome: null }
+    stubFetch(() => ({ status: 200, body: [ marked, open, visiting ] }))
     sessionStorage.setItem('sokong.token', 'secret-token')
     sessionStorage.setItem('sokong.role', 'worker')
     const page = await mountSuspended(EnrolmentsPage)
@@ -303,18 +305,22 @@ describe('worker cases', () => {
     const row = page.get('#case-case-1')
     const lines = row.findAll('span')
     expect(lines[0]!.text()).toBe('Block 4 Rahim')
-    expect(lines[1]!.text()).toBe(`A visit is set for ${formatVisit(visit, zone)}.`)
+    expect(lines[1]!.text()).toBe(`Disqualified · Visit ${formatCaseVisit(visit, zone)}`)
     expect(lines[1]!.classes()).toContain('case-line')
-    expect(lines[2]!.text()).toBe('This family is disqualified.')
-    expect(lines[2]!.classes()).toContain('case-line')
-    expect(lines).toHaveLength(3)
+    expect(lines).toHaveLength(2)
+    expect(row.text()).not.toContain('A visit is set for')
+    expect(row.text()).not.toContain('No visit is set.')
+    expect(row.text()).not.toContain('This family is disqualified.')
     expect(row.attributes('href')).toBe('/enrolments/case-1')
     const other = page.get('#case-case-2')
     const openLines = other.findAll('span')
     expect(openLines[0]!.text()).toBe('Block 2 Mina')
-    expect(openLines[1]!.text()).toBe('No visit is set.')
+    expect(openLines[1]!.text()).toBe('No visit.')
     expect(openLines[1]!.classes()).toContain('case-line')
     expect(openLines).toHaveLength(2)
+    const visitLines = page.get('#case-case-3').findAll('span')
+    expect(visitLines[1]!.text()).toBe(`Visit ${formatCaseVisit(visit, zone)}`)
+    expect(visitLines).toHaveLength(2)
     expect(page.find('#sign-out').exists()).toBe(true)
     vi.unstubAllGlobals()
   })
@@ -467,6 +473,22 @@ describe('worker cases', () => {
   it('formats a visit in the browser zone and flags a time past a week', () => {
     expect(formatVisit('2026-11-24T01:00:00Z', 'UTC')).toBe('24 November 2026 at 01:00')
     expect(formatVisit('2026-11-24T01:00:00Z', 'Asia/Kuala_Lumpur')).toBe('24 November 2026 at 09:00')
+    expect(formatCaseVisit('2026-11-24T01:00:00Z', 'UTC')).toBe('24 Nov 01:00')
+    const when = formatCaseVisit('2026-11-24T01:00:00Z', 'Asia/Kuala_Lumpur')
+    expect(when).toBe('24 Nov 09:00')
+    const translate = (key: string, named?: Record<string, unknown>) => {
+      const sentences: Record<string, string> = {
+        'progress.listQualified': 'Qualified · Visit {when}',
+        'progress.listDisqualified': 'Disqualified · Visit {when}',
+        'progress.listVisit': 'Visit {when}',
+        'progress.listNone': 'No visit.'
+      }
+      return (sentences[key] ?? '').replace('{when}', String(named?.when ?? ''))
+    }
+    expect(caseStatus('qualified', when, translate)).toBe('Qualified · Visit 24 Nov 09:00')
+    expect(caseStatus('disqualified', when, translate)).toBe('Disqualified · Visit 24 Nov 09:00')
+    expect(caseStatus(null, when, translate)).toBe('Visit 24 Nov 09:00')
+    expect(caseStatus(null, null, translate)).toBe('No visit.')
     expect(visitIsLate('2026-11-17T01:00:00Z', '2026-11-24T01:00:00Z')).toBe(false)
     expect(visitIsLate('2026-11-17T01:00:00Z', '2026-11-24T01:00:01Z')).toBe(true)
   })
