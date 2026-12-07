@@ -72,6 +72,9 @@ describe('who is enrolling', () => {
     expect(page.text()).not.toContain(enroler.phoneError)
     expectSteps(page, 1)
     expect(page.text()).toContain(enroler.title)
+    await page.get('ol.steps > li:last-child span').trigger('click')
+    expect(page.text()).toContain(enroler.title)
+    expectSteps(page, 1)
     expect(page.get('button.primary').attributes('disabled')).toBeDefined()
 
     await page.get('input[value="behalf"]').setValue(true)
