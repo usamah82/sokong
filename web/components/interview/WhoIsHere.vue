@@ -217,11 +217,12 @@ function addPerson() {
   openIndex.value = people.value.length - 1
 }
 
-function removePerson() {
-  const person = openPerson.value
-  if (person.family_member_id) return
-  people.value = people.value.filter((row) => row.person_id !== person.person_id)
-  openIndex.value = Math.max(0, openIndex.value - 1)
+function removeAt(index: number) {
+  const person = people.value[index]
+  if (!person || person.family_member_id) return
+  people.value = people.value.filter((_, item) => item !== index)
+  if (openIndex.value > index) openIndex.value -= 1
+  else if (openIndex.value >= people.value.length) openIndex.value = Math.max(0, people.value.length - 1)
 }
 
 function addDocument() {
@@ -246,17 +247,6 @@ defineExpose({ attempt, fail })
 <template>
   <div>
     <p id="children-recorded">{{ t('interview.children') }}</p>
-    <div v-if="!readonly" class="person-tabs">
-      <button
-        v-for="(person, index) in people"
-        :id="`person-tab-${index}`"
-        :key="person.person_id"
-        type="button"
-        @click="openIndex = index"
-      >
-        {{ personLabel(person, index) }}
-      </button>
-    </div>
     <template v-if="readonly">
       <article v-for="person in people" :key="person.person_id" class="person">
         <div v-if="memberFor(person)" class="enrolment-facts">
@@ -289,6 +279,12 @@ defineExpose({ attempt, fail })
       <p><span class="label">{{ t('interview.notes') }}</span> {{ notes }}</p>
     </template>
     <template v-else>
+      <div v-for="(person, index) in people" :key="person.person_id">
+        <div class="row">
+          <button :id="`person-row-${index}`" type="button" @click="openIndex = index">{{ personLabel(person, index) }}</button>
+          <button v-if="!person.family_member_id" :id="index === openIndex ? 'remove-person' : `remove-person-${index}`" class="secondary" type="button" @click="removeAt(index)">{{ t('interview.remove') }}</button>
+        </div>
+        <div v-if="index === openIndex">
       <div v-if="memberFor(openPerson)" id="enrolment-facts">
         <p class="label">{{ t('interview.enrolment') }}</p>
         <p>{{ memberFor(openPerson)!.name }}</p>
@@ -335,9 +331,9 @@ defineExpose({ attempt, fail })
       </label>
       <fieldset>
         <legend class="label">{{ t('interview.documents') }}</legend>
-        <div v-for="(document, index) in openPerson.documents" :key="index">
+        <div v-for="(document, documentIndex) in openPerson.documents" :key="documentIndex">
           <label class="field">{{ t('interview.document') }}
-            <select :id="`document-kind-${index}`" v-model="document.kind">
+            <select :id="`document-kind-${documentIndex}`" v-model="document.kind">
               <option value="" />
               <option value="national_id">{{ t('interview.nationalId') }}</option>
               <option value="social_security">{{ t('interview.socialSecurity') }}</option>
@@ -347,12 +343,12 @@ defineExpose({ attempt, fail })
             </select>
           </label>
           <label class="field">{{ t('interview.number') }}
-            <input :id="`document-number-${index}`" v-model="document.number" type="text">
+            <input :id="`document-number-${documentIndex}`" v-model="document.number" type="text">
           </label>
           <label v-if="document.kind === 'other'" class="field">{{ t('interview.whatDocument') }}
-            <input :id="`document-other-${index}`" v-model="document.other_label" type="text">
+            <input :id="`document-other-${documentIndex}`" v-model="document.other_label" type="text">
           </label>
-          <button :id="`remove-document-${index}`" type="button" @click="removeDocument(index)">{{ t('interview.remove') }}</button>
+          <button :id="`remove-document-${documentIndex}`" type="button" @click="removeDocument(documentIndex)">{{ t('interview.remove') }}</button>
         </div>
         <button id="add-document" type="button" @click="addDocument">{{ t('interview.addDocument') }}</button>
       </fieldset>
@@ -368,7 +364,8 @@ defineExpose({ attempt, fail })
           <input id="absent-reason" v-model="openPerson.absent_reason" type="text">
         </label>
       </template>
-      <button v-if="!openPerson.family_member_id" id="remove-person" type="button" @click="removePerson">{{ t('interview.remove') }}</button>
+        </div>
+      </div>
       <button id="add-person" type="button" @click="addPerson">{{ t('interview.addPerson') }}</button>
       <label class="field">{{ t('interview.othersStay') }}
         <select id="others-stay" v-model="othersStay">
