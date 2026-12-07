@@ -651,7 +651,21 @@ describe('other people in the family', () => {
 
     await clickLabel(page, 'Edit')
     await page.get('#member-0-age').setValue('15')
+    await clickLabel(page, 'Done')
+    expect(page.get('#member-0-summary').text()).toBe('Sarah, 15')
+
+    await clickLabel(page, 'Edit')
+    await page.get('#member-0-age').setValue('')
     await page.get('#member-0-education').setValue(true)
+    await clickLabel(page, 'Done')
+    expect(page.get('#member-0-summary').text()).toBe('Sarah, in education')
+
+    await clickLabel(page, 'Edit')
+    await page.get('#member-0-age').setValue('15')
+    await page.get('#member-0-description').setValue('At school in the afternoon.')
+    await page.get('#member-0-working').setValue(true)
+    await page.get('#member-0-job').setValue('Weekend stall')
+    await page.get('#member-0-amount').setValue('800')
     await clickLabel(page, 'Done')
     expect(page.get('#member-0-summary').text()).toBe('Sarah, 15, in education')
     expect(page.find('#member-0-description').exists()).toBe(false)
