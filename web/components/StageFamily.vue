@@ -34,7 +34,14 @@ const ready = computed(() => place.value.trim() !== '' && head.value.name.trim()
     <p v-if="suggestion?.kind === 'suggested' || suggestion?.kind === 'renamed'" class="hint">{{ t('wizard.family.elsewhere') }}</p>
     <p v-if="suggestion?.kind === 'read'" class="hint">{{ t('wizard.family.read') }}</p>
     <label class="field">{{ t('wizard.family.familyPhone') }}
-      <input id="family-phone" v-model="familyPhone" type="tel" autocomplete="tel">
+      <input
+        id="family-phone"
+        v-model="familyPhone"
+        type="tel"
+        autocomplete="tel"
+        :aria-describedby="familyPhone === '' ? 'family-phone-example' : undefined"
+      >
+      <p v-if="familyPhone === ''" id="family-phone-example" class="hint">{{ t('wizard.phoneExample') }}</p>
     </label>
     <h2 class="label">{{ t('wizard.family.head') }}</h2>
     <MemberFields v-model:person="head" />

@@ -45,8 +45,9 @@ function goNext(event?: Event) {
         type="tel"
         autocomplete="tel"
         :aria-invalid="showError"
-        :aria-describedby="showError ? 'phone-error' : undefined"
+        :aria-describedby="showError ? 'phone-error' : phone === '' ? 'phone-example' : undefined"
       >
+      <p v-if="phone === ''" id="phone-example" class="hint">{{ t('wizard.phoneExample') }}</p>
       <p v-if="showError" id="phone-error" class="error" role="alert">{{ t('wizard.enroler.phoneError') }}</p>
     </label>
     <label class="field">{{ t('wizard.enroler.email') }}

@@ -11,6 +11,7 @@ const copy = JSON.parse(
   steps: { who: string, family: string, people: string, notes: string }
   current: string
   notYet: string
+  phoneExample: string
   enroler: {
     title: string
     self: string
@@ -26,6 +27,13 @@ const stepNames = [ copy.steps.who, copy.steps.family, copy.steps.people, copy.s
 const stylesheet = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../assets/sokong.css'), 'utf8')
 const stepRule = stylesheet.slice(stylesheet.indexOf('.steps {'), stylesheet.indexOf('}', stylesheet.indexOf('.steps {')) + 1)
 const stepItem = stylesheet.slice(stylesheet.indexOf('.steps li {'), stylesheet.indexOf('}', stylesheet.indexOf('.steps li {')) + 1)
+
+function expectExample(page: Awaited<ReturnType<typeof mountSuspended>>, id: string, shown: boolean) {
+  expect(copy.phoneExample).toBe('For example +60 12-345 6789.')
+  const hint = page.find(`#${id}`)
+  expect(hint.exists()).toBe(shown)
+  if (shown) expect(hint.text()).toBe(copy.phoneExample)
+}
 
 function expectSteps(page: Awaited<ReturnType<typeof mountSuspended>>, current: number) {
   expect(stepNames).toEqual([ 'Who', 'Family', 'People', 'Notes' ])
@@ -71,6 +79,7 @@ describe('who is enrolling', () => {
     expect(page.text()).not.toContain(enroler.consentBehalf)
     expect(page.text()).not.toContain(enroler.phoneError)
     expectSteps(page, 1)
+    expectExample(page, 'phone-example', true)
     expect(page.text()).toContain(enroler.title)
     await page.get('ol.steps > li:last-child span').trigger('click')
     expect(page.text()).toContain(enroler.title)
@@ -83,6 +92,7 @@ describe('who is enrolling', () => {
 
     await page.get('#phone').setValue('Mary at the shop')
     expect(page.text()).toContain(enroler.phoneError)
+    expectExample(page, 'phone-example', false)
     expect(page.get('button.primary').attributes('disabled')).toBeDefined()
 
     for (const bad of [ '123', 'phone: 0123456789' ]) {
@@ -95,10 +105,12 @@ describe('who is enrolling', () => {
 
     await page.get('#phone').setValue('')
     expect(page.text()).not.toContain(enroler.phoneError)
+    expectExample(page, 'phone-example', true)
     expect(page.get('button.primary').attributes('disabled')).toBeDefined()
 
     await page.get('#phone').setValue('012-345 6789')
     expect(page.text()).not.toContain(enroler.phoneError)
+    expectExample(page, 'phone-example', false)
     expect(page.get('button.primary').attributes('disabled')).toBeUndefined()
 
     await page.get('#phone').setValue('123')
@@ -216,6 +228,7 @@ describe('the family', () => {
     const page = await mountSuspended(IndexPage)
     await openFamily(page, '012-345 6789')
     expect(page.get<HTMLInputElement>('#family-phone').element.value).toBe('012-345 6789')
+    expectExample(page, 'family-phone-example', false)
 
     await goBack(page)
     await page.get('#phone').setValue('+60 12-345 6789')
@@ -229,6 +242,7 @@ describe('the family', () => {
     expect(page.get<HTMLInputElement>('#family-phone').element.value).toBe('60123456789')
 
     await page.get('#family-phone').setValue('')
+    expectExample(page, 'family-phone-example', true)
     await goBack(page)
     await page.get('#phone').setValue('+60123456789')
     await page.get('button.primary').trigger('click')
@@ -240,6 +254,7 @@ describe('the family', () => {
     await behalf.get('input[value="behalf"]').setValue(true)
     await openFamily(behalf)
     expect(behalf.get<HTMLInputElement>('#family-phone').element.value).toBe('')
+    expectExample(behalf, 'family-phone-example', true)
 
     const page = await mountSuspended(IndexPage)
     await openFamily(page)
@@ -272,6 +287,7 @@ describe('the family', () => {
     expect(page.get('button.primary').attributes('disabled')).toBeUndefined()
 
     await page.get('#family-phone').setValue('60111111111')
+    expectExample(page, 'family-phone-example', false)
     await goBack(page)
     await page.get('input[value="self"]').setValue(true)
     await page.get('button.primary').trigger('click')
