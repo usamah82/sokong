@@ -108,6 +108,8 @@ async function submit() {
   }
 }
 
+const namedOthers = computed(() => others.value.filter(person => person.name.trim() !== '').length)
+
 const familyPhoneShown = computed({
   get() {
     if (familyPhoneTouched.value) return familyPhone.value
@@ -164,6 +166,9 @@ const familyPhoneShown = computed({
       v-model:help="help"
       :error="submitError"
       :submitting="submitting"
+      :place="place"
+      :head-name="head.name"
+      :other-count="namedOthers"
       @back="stage = 3"
       @submit="submit"
     />

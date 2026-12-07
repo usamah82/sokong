@@ -247,6 +247,10 @@
     },
     "notes": {
       "title": "Notes for the community worker",
+      "place": "Place: {place}",
+      "head": "Head: {name}",
+      "others": "Other people: {count}",
+      "noHelp": "No help was named.",
       "howToFind": "How to find them",
       "help": "Help",
       "food": "Food",

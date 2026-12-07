@@ -3,9 +3,12 @@ const howToFind = defineModel<string>('howToFind', { required: true })
 const otherHelp = defineModel<string>('otherHelp', { required: true })
 const help = defineModel<string[]>('help', { required: true })
 
-defineProps<{
+const props = defineProps<{
   error: string
   submitting: boolean
+  place: string
+  headName: string
+  otherCount: number
 }>()
 
 const emit = defineEmits<{ back: [], submit: [] }>()
@@ -17,11 +20,21 @@ const choices = [
   [ 'school_supplies', 'wizard.notes.schoolSupplies' ],
   [ 'help_applying', 'wizard.notes.helpApplying' ]
 ] as const
+
+const helpLine = computed(() => {
+  const labels = choices.filter(([value]) => help.value.includes(value)).map(([, label]) => t(label))
+  if (otherHelp.value.trim() !== '') labels.push(otherHelp.value.trim())
+  return labels.length === 0 ? t('wizard.notes.noHelp') : labels.join(', ')
+})
 </script>
 
 <template>
   <form novalidate @submit.prevent="emit('submit')">
     <h1>{{ t('wizard.notes.title') }}</h1>
+    <p id="summary-place">{{ t('wizard.notes.place', { place: props.place }) }}</p>
+    <p id="summary-head">{{ t('wizard.notes.head', { name: props.headName }) }}</p>
+    <p id="summary-others">{{ t('wizard.notes.others', { count: props.otherCount }) }}</p>
+    <p id="summary-help">{{ helpLine }}</p>
     <label class="field">{{ t('wizard.notes.howToFind') }}
       <textarea id="how-to-find" v-model="howToFind" rows="3" />
     </label>

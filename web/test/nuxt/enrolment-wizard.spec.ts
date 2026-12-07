@@ -568,6 +568,10 @@ describe('other people in the family', () => {
 
     await page.get('button.primary').trigger('click')
     expectSteps(page, 4)
+    expect(page.get('#summary-place').text()).toBe('Place: Block 4')
+    expect(page.get('#summary-head').text()).toBe('Head: Aminah')
+    expect(page.get('#summary-others').text()).toBe('Other people: 0')
+    expect(page.get('#summary-help').text()).toBe('No help was named.')
     expect(page.text()).not.toContain('Other people in the family')
 
     await goBack(page)
@@ -759,6 +763,10 @@ describe('notes for the community worker', () => {
 
     expect(page.text()).toContain('Notes for the community worker')
     expectSteps(page, 4)
+    expect(page.get('#summary-place').text()).toBe('Place: Block 4')
+    expect(page.get('#summary-head').text()).toBe('Head: Aminah')
+    expect(page.get('#summary-others').text()).toBe('Other people: 1')
+    expect(page.get('#summary-help').text()).toBe('No help was named.')
     expect(page.text()).toContain('Food')
     expect(page.text()).toContain('Clothing')
     expect(page.text()).toContain('School supplies')
@@ -770,7 +778,9 @@ describe('notes for the community worker', () => {
     await page.get('#how-to-find').setValue('Blue door beside the food stall.')
     await page.get('#other-help').setValue('A school uniform')
     await page.get('input[value="school_supplies"]').setValue(true)
+    expect(page.get('#summary-help').text()).toBe('School supplies, A school uniform')
     await page.get('input[value="food"]').setValue(true)
+    expect(page.get('#summary-help').text()).toBe('Food, School supplies, A school uniform')
     await goBack(page)
     expectSteps(page, 3)
     await page.get('button.primary').trigger('click')
