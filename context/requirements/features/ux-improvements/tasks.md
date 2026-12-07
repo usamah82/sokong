@@ -37,14 +37,14 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 **Description:** Replace "Step {current} of {total}" with the four names down the page. The open step says Current. A later step says Not yet. A step already left says neither. The list is not a control. Stage headings and Back and Next stay.
 
 **Acceptance criteria:**
-- [ ] Who, Family, People, and Notes appear in that order above the heading. On Who, Who says Current and the other three say Not yet. On Family, Who has no mark, Family says Current, and People and Notes say Not yet. People and Notes follow the same rule.
-- [ ] The text "Step 1 of 4", and the same shape for the other numbers, is absent. The headings stay "Who is enrolling", "The family", "Other people in the family", and "Notes for the community worker".
-- [ ] Clicking a step name does not change the stage. Back and Next still move one stage and keep typed values.
+- [x] Who, Family, People, and Notes appear in that order above the heading. On Who, Who says Current and the other three say Not yet. On Family, Who has no mark, Family says Current, and People and Notes say Not yet. People and Notes follow the same rule.
+- [x] The text "Step 1 of 4", and the same shape for the other numbers, is absent. The headings stay "Who is enrolling", "The family", "Other people in the family", and "Notes for the community worker".
+- [x] Clicking a step name does not change the stage. Back and Next still move one stage and keep typed values.
 
 **Verification:**
-- [ ] Tests pass: `cd web && npm test -- test/nuxt/enrolment-wizard.spec.ts`
-- [ ] Build succeeds: `bin/ci` from the repository root
-- [ ] Manual check: `design/preview.html?screen=who` matches the step list on the running wizard.
+- [x] Tests pass: `cd web && npm test -- test/nuxt/enrolment-wizard.spec.ts`
+- [x] Build succeeds: `bin/ci` from the repository root
+- [x] Manual check: `design/preview.html?screen=who` matches the step list on the running wizard.
 
 **Dependencies:** Task 1
 
