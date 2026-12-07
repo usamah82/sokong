@@ -59,14 +59,14 @@ Each task leaves `bin/ci` green. The enrolment phone flow is complete at the che
 
 ### Phase 4: The case list
 
-- [ ] Task 10: Give each case one status line
+- [x] Task 10: Give each case one status line
 
 ### Checkpoint: After Task 10
 
-- [ ] `bin/ci` exits 0
-- [ ] Qualified, disqualified, visit only, and no visit each have one line
-- [ ] Submitter progress still uses its existing sentences
-- [ ] No task remains. Run records the walkthrough, then sets `in-review`
+- [x] `bin/ci` exits 0
+- [x] Qualified, disqualified, visit only, and no visit each have one line
+- [x] Submitter progress still uses its existing sentences
+- [x] No task remains. Usamah accepted the feature on 2026-12-07 and asked for the feature branch to merge to `main`
 
 ## Risks
 

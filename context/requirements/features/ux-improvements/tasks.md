@@ -246,14 +246,14 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 **Description:** Each row on the enrolments list is the place, the head's name, and one status line. The short time uses a fixed English month list and the viewer's zone. Submitter progress and the case detail keep their existing sentences.
 
 **Acceptance criteria:**
-- [ ] For `2026-11-24T01:00:00Z` in `Asia/Kuala_Lumpur`, qualified is "Qualified · Visit 24 Nov 09:00", disqualified is "Disqualified · Visit 24 Nov 09:00", and no outcome is "Visit 24 Nov 09:00". No visit is "No visit."
-- [ ] The row has no second status line. "A visit is set for…", "No visit is set.", "This family is qualified.", and "This family is disqualified." are absent from the list.
-- [ ] Submitter progress still says "A visit is set for {time}." and "This case is in. No one has looked. No visit is set." The worker case still says "This family is qualified." and "This family is disqualified."
+- [x] For `2026-11-24T01:00:00Z` in `Asia/Kuala_Lumpur`, qualified is "Qualified · Visit 24 Nov 09:00", disqualified is "Disqualified · Visit 24 Nov 09:00", and no outcome is "Visit 24 Nov 09:00". No visit is "No visit."
+- [x] The row has no second status line. "A visit is set for…", "No visit is set.", "This family is qualified.", and "This family is disqualified." are absent from the list.
+- [x] Submitter progress still says "A visit is set for {time}." and "This case is in. No one has looked. No visit is set." The worker case still says "This family is qualified." and "This family is disqualified."
 
 **Verification:**
-- [ ] Tests pass: `cd web && npm test -- test/nuxt/progress.spec.ts test/nuxt/worker-case.spec.ts`
-- [ ] Build succeeds: `bin/ci` from the repository root
-- [ ] Manual check: `design/preview.html?screen=cases` matches the four lines, with the zone used in that picture.
+- [x] Tests pass: `cd web && npm test -- test/nuxt/progress.spec.ts test/nuxt/worker-case.spec.ts`
+- [x] Build succeeds: `bin/ci` from the repository root
+- [x] Manual check: `design/preview.html?screen=cases` matches the four lines, with the zone used in that picture.
 
 **Dependencies:** Task 9
 
@@ -267,7 +267,7 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 
 ## Checkpoint: After Task 10
 
-- [ ] `bin/ci` from the repository root exits 0
-- [ ] The four list lines match the spec, and the progress sentences are unchanged
-- [ ] No unchecked task remains
-- [ ] Run records one walkthrough at 390 CSS pixels, then sets the feature to `in-review`
+- [x] `bin/ci` from the repository root exits 0
+- [x] The four list lines match the spec, and the progress sentences are unchanged
+- [x] No unchecked task remains
+- [x] Usamah accepted the feature on 2026-12-07 and asked for `feature/ux-improvements` to merge to `main`. The running-app walkthrough was not recorded in this session.

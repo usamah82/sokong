@@ -10,7 +10,7 @@ F24 is deferred. The share counts every family in the locality, and Sokong only 
 
 On 2026-11-16 Usamah kept the verification interview on the ideal first visit. That interview is F06 and F07, in `requirements/features/verification-visit/`. He set it to `intent-confirmed` on 2026-11-17. Usamah approved the spec on 2026-11-17. On 2026-11-18 he asked for a revision: a pre-visit section, document numbers on each person, and the first two Mara boxes in a post-visit section. The same day he approved that revision and the plan. On 2026-11-19 he set it to `done`. It is on `main`. Dependable generation and accumulated wealth stay F08. Duplicate enrolments and their reconciliation are F38, and F38 waits for its own interview.
 
-On 2026-12-06 Usamah named UX improvements, F39, in `requirements/features/ux-improvements/`. It revises the screens of the done enrolment and verification visit, and writes the style guide from those pictures. He accepted the after pictures the same day, then set it to `intent-confirmed`. On 2026-12-07 he set the spec to `spec-approved`, then set the plan to `plan-approved`. Implementation is on `feature/ux-improvements`.
+On 2026-12-06 Usamah named UX improvements, F39, in `requirements/features/ux-improvements/`. It revises the screens of the done enrolment and verification visit, and writes the style guide from those pictures. He accepted the after pictures the same day, then set it to `intent-confirmed`. On 2026-12-07 he set the spec to `spec-approved`, then set the plan to `plan-approved`. The same day he accepted the finished screens and it was set to `done`. It is on `main`.
 
 ## A. Place and people
 
@@ -114,5 +114,5 @@ F24 Nation measure is deferred. It counts families Sokong does not track, and it
 F36 Local custody waits until a human asks for that PRD
 F37 Contesting a checkbox waits until a human asks for that PRD
 F38 Duplicate enrolments waits for its own interview. It needs the qualified and disqualified marks from F07
-F39 UX improvements revises the screens of the done enrolment and verification visit. The statement is written. It waits until Usamah sets intent-confirmed.
+F39 UX improvements revises the screens of the done enrolment and verification visit. Usamah accepted it on 2026-12-07. It is on `main`.
 ```
