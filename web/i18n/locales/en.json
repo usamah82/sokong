@@ -240,7 +240,10 @@
       "empty": "You can add other people, or continue if the head is the only person.",
       "person": "Person",
       "add": "Add a person",
-      "remove": "Remove"
+      "remove": "Remove",
+      "done": "Done",
+      "edit": "Edit",
+      "inEducation": "in education"
     },
     "notes": {
       "title": "Notes for the community worker",

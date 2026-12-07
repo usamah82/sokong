@@ -625,10 +625,46 @@ describe('other people in the family', () => {
     await page.get('button.primary').trigger('click')
 
     expectSteps(page, 3)
-    expect(page.get<HTMLInputElement>('#member-0-name').element.value).toBe('Yusof')
+    expect(page.find('#member-0-name').exists()).toBe(false)
+    expect(page.get('#member-0-summary').text()).toBe('Yusof')
     expect(page.text()).not.toContain('Sarah')
+    await clickLabel(page, 'Edit')
+    expect(page.get<HTMLInputElement>('#member-0-name').element.value).toBe('Yusof')
     expect(page.get<HTMLInputElement>('input[name="member-0-gender"][value="male"]').element.checked).toBe(true)
     expect(page.find('#member-0-job').exists()).toBe(false)
+  })
+
+  it('closes a named person and leaves a blank name open', async () => {
+    const page = await mountSuspended(IndexPage)
+    await openFamily(page)
+    await page.get('#place').setValue('Block 4')
+    await page.get('#head-name').setValue('Aminah')
+    await page.get('button.primary').trigger('click')
+    await clickLabel(page, 'Add a person')
+    await clickLabel(page, 'Done')
+    expect(page.find('#member-0-name').exists()).toBe(true)
+
+    await page.get('#member-0-name').setValue('Sarah')
+    await clickLabel(page, 'Done')
+    expect(page.find('#member-0-name').exists()).toBe(false)
+    expect(page.get('#member-0-summary').text()).toBe('Sarah')
+
+    await clickLabel(page, 'Edit')
+    await page.get('#member-0-age').setValue('15')
+    await page.get('#member-0-education').setValue(true)
+    await clickLabel(page, 'Done')
+    expect(page.get('#member-0-summary').text()).toBe('Sarah, 15, in education')
+    expect(page.find('#member-0-description').exists()).toBe(false)
+
+    await clickLabel(page, 'Remove')
+    expect(page.find('#member-0-summary').exists()).toBe(false)
+
+    await clickLabel(page, 'Add a person')
+    await page.get('#member-0-name').setValue('Sarah')
+    await goBack(page)
+    await page.get('button.primary').trigger('click')
+    expect(page.find('#member-0-name').exists()).toBe(false)
+    expect(page.get('#member-0-summary').text()).toBe('Sarah')
   })
 })
 

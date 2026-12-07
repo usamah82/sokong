@@ -73,11 +73,22 @@ legend, .label {
 
 h2.label { margin: 0 0 8px; font-size: 14px; }
 
-.person {
+.person, .row {
   margin: 0 0 16px;
   padding-top: 8px;
   border-top: 1px solid var(--line);
 }
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.row p { flex: 1 1 10em; margin: 0; }
+
+.row button { flex: 0 0 auto; }
 
 .confirm h1 { margin-bottom: 12px; }
 
