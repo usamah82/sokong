@@ -13,14 +13,14 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 **Description:** Record the tokens and the rules from the spec in `context/product/style-guide.md`, and point the context index at that file. Set the phone column padding to 16px on every side. Leave the existing colors in place. Add no shadow, gradient, hero, or card grid.
 
 **Acceptance criteria:**
-- [ ] The guide names paper `#f3f0e8`, sheet `#fffcf7`, ink `#1c1915`, muted `#5c564c`, line `#d4cec3`, accent `#1e3a2f`, accent ink `#fffcf7`, and error `#8c1d1d`. It records system sans, body 16px, title 22px, labels 14px, controls at least 44px tall, corners 4px, page padding 16px, and a 390px column. It forbids a horizontal stepper, a new palette, purple, a gradient, a shadow, a hero, and a card grid.
-- [ ] `web/assets/sokong.css` defines those tokens, pads `.phone` by 16px on every side, and sets no `box-shadow` and no gradient.
-- [ ] `context/README.md` links the guide.
+- [x] The guide names paper `#f3f0e8`, sheet `#fffcf7`, ink `#1c1915`, muted `#5c564c`, line `#d4cec3`, accent `#1e3a2f`, accent ink `#fffcf7`, and error `#8c1d1d`. It records system sans, body 16px, title 22px, labels 14px, controls at least 44px tall, corners 4px, page padding 16px, and a 390px column. It forbids a horizontal stepper, a new palette, purple, a gradient, a shadow, a hero, and a card grid.
+- [x] `web/assets/sokong.css` defines those tokens, pads `.phone` by 16px on every side, and sets no `box-shadow` and no gradient.
+- [x] `context/README.md` links the guide.
 
 **Verification:**
-- [ ] Tests pass: `cd web && npm test -- test/nuxt/style-guide.spec.ts`
-- [ ] Build succeeds: `bin/ci` from the repository root
-- [ ] Manual check: none. The test reads the stylesheet.
+- [x] Tests pass: `cd web && npm test -- test/nuxt/style-guide.spec.ts`
+- [x] Build succeeds: `bin/ci` from the repository root
+- [x] Manual check: none. The test reads the stylesheet.
 
 **Dependencies:** None
 

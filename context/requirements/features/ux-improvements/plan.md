@@ -25,7 +25,7 @@ Each task leaves `bin/ci` green. The enrolment phone flow is complete at the che
 
 ### Phase 1: Guide and the wizard chrome
 
-- [ ] Task 1: Write the style guide
+- [x] Task 1: Write the style guide
 - [ ] Task 2: Name the four steps
 - [ ] Task 3: Show the phone example
 
