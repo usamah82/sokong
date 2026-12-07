@@ -140,14 +140,14 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 **Description:** After a successful enrolment that included an email, add Sign up beside the existing sentences. It goes to `/sign-up` and does not submit again. After sign-up returns 201, add Sign in beside the existing sentence. It goes to `/sign-in`. With no email, Sign up and the sign-up sentence stay absent.
 
 **Acceptance criteria:**
-- [ ] The confirmation heading stays "This case is in. No visit is set." With an email, the screen still shows "Sign up with this email to see who has looked and whether a visit is set." and that email, and Sign up goes to `/sign-up`.
-- [ ] With no email, Sign up is absent and the sign-up sentence is absent.
-- [ ] After a 201, the heading stays "Check your email to confirm this address. Then sign in." The typed email stays. Sign in goes to `/sign-in`. No token is stored.
+- [x] The confirmation heading stays "This case is in. No visit is set." With an email, the screen still shows "Sign up with this email to see who has looked and whether a visit is set." and that email, and Sign up goes to `/sign-up`.
+- [x] With no email, Sign up is absent and the sign-up sentence is absent.
+- [x] After a 201, the heading stays "Check your email to confirm this address. Then sign in." The typed email stays. Sign in goes to `/sign-in`. No token is stored.
 
 **Verification:**
-- [ ] Tests pass: `cd web && npm test -- test/nuxt/enrolment-wizard.spec.ts test/nuxt/sign-up.spec.ts`
-- [ ] Build succeeds: `bin/ci` from the repository root
-- [ ] Manual check: `design/preview.html?screen=confirmation` and `?screen=check-email` match the buttons.
+- [x] Tests pass: `cd web && npm test -- test/nuxt/enrolment-wizard.spec.ts test/nuxt/sign-up.spec.ts`
+- [x] Build succeeds: `bin/ci` from the repository root
+- [x] Manual check: `design/preview.html?screen=confirmation` and `?screen=check-email` match the buttons.
 
 **Dependencies:** Task 5
 
@@ -161,10 +161,10 @@ The feature branch is `feature/ux-improvements`, created from `main` after [pull
 
 ## Checkpoint: After Tasks 4–6
 
-- [ ] `bin/ci` from the repository root exits 0
-- [ ] A named person closes to one row, Notes shows the four lines, and Sign up and Sign in go to the right pages
-- [ ] An enrolment with no email still has no Sign up
-- [ ] The submitted enrolment body is unchanged
+- [x] `bin/ci` from the repository root exits 0
+- [x] A named person closes to one row, Notes shows the four lines, and Sign up and Sign in go to the right pages
+- [x] An enrolment with no email still has no Sign up
+- [x] The submitted enrolment body is unchanged
 
 ## Task 7: Show the visit sentence once
 

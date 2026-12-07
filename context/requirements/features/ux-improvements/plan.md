@@ -39,12 +39,12 @@ Each task leaves `bin/ci` green. The enrolment phone flow is complete at the che
 
 - [x] Task 4: Close a named person
 - [x] Task 5: Summarize the notes
-- [ ] Task 6: Add Sign up and Sign in
+- [x] Task 6: Add Sign up and Sign in
 
 ### Checkpoint: After Tasks 4–6
 
-- [ ] `bin/ci` exits 0
-- [ ] A named person is one row, Notes shows the four lines, and both buttons go to the right pages
+- [x] `bin/ci` exits 0
+- [x] A named person is one row, Notes shows the four lines, and both buttons go to the right pages
 
 ### Phase 3: The visit
 
